@@ -36,6 +36,7 @@
     "react-router-dom": "^7.6.3",
     "reactflow": "^11.11.4",
     "recharts": "^3.4.1",
+    "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "uuid": "^11.1.0",
     "vega": "^6.2.0",
