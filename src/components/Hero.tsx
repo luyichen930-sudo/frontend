@@ -43,15 +43,12 @@ const Hero: React.FC = () => {
               Log in or sign up to create
             </Link>
           )}
-          <a
+          <Link
           className="btn btn--secondary hero__secondary"
-          href={REPS_HUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          to={REPS_HUB_URL}
         >
           See what you get
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        </Link>
           <Link className="btn btn--outline hero__secondary" to="/browse">
             Browse public STEM images
           </Link>
@@ -75,15 +72,12 @@ const Hero: React.FC = () => {
           <div className="hero__mockBody">
             
              
-              <a
+              <Link
                 className="hero__mockHeadline"
-                href={REPS_HUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                to={REPS_HUB_URL}
               >
                 One STEM image. Multiple accessible representations
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              </Link>
             
 
          <div className="hero__reps" role="group" aria-label="Accessible STEM image representations">
