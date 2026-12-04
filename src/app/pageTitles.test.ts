@@ -19,6 +19,8 @@ describe("pageTitleFor", () => {
     expect(pageTitleFor("/p/25db9b236623")).toBe(formatPageTitle("Shared STEM image"));
     expect(pageTitleFor("/p/25db9b236623/json")).toBe(formatPageTitle("STEM image data (JSON)"));
     expect(pageTitleFor("/editor/abc")).toBe(formatPageTitle("STEM image editor"));
+    expect(pageTitleFor("/decks/new")).toBe(formatPageTitle("Upload a slide deck"));
+    expect(pageTitleFor("/decks/42")).toBe(formatPageTitle("Slide deck results"));
   });
 
   it("allows a trailing slash", () => {

@@ -32,6 +32,9 @@ const ROUTE_TITLES: ReadonlyArray<readonly [pattern: string, title: string]> = [
   ["/ld/:slug", "Long description"],
   ["/p/:public_slug", "Shared STEM image"],
   ["/p/:public_slug/json", "STEM image data (JSON)"],
+  // "/decks/new" before "/decks/:deckId", which would also match it.
+  ["/decks/new", "Upload a slide deck"],
+  ["/decks/:deckId", "Slide deck results"],
   ["/dashboard", "My STEM images"],
   ["/account", "Account"],
   ["/upload", "Create a STEM image"],
