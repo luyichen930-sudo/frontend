@@ -3,11 +3,15 @@
 // representations describe it). Nothing inside the hidden part may be focusable, or keyboard users
 // land on Tab stops a screen reader cannot see or name (axe: aria-hidden-focus). The zoom buttons
 // stay outside it, named and reachable, for sighted keyboard-only users.
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import axe from "axe-core";
 import { FlowchartViewer } from "./ReactFlowViewer";
 import type { FlowchartData } from "../types/types";
+
+// The editable edge logs research events through lib/api, which creates a Supabase client on
+// import; CI has no Supabase settings, so keep that module out of this test.
+vi.mock("../lib/logResearchEvent", () => ({ logResearchEvent: vi.fn() }));
 
 // React Flow measures its container; jsdom has no layout, so give it a stand-in.
 beforeAll(() => {
