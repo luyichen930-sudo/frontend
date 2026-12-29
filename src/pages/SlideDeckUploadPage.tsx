@@ -75,7 +75,7 @@ export default function SlideDeckUploadPage() {
           first.
         </p>
         <p className="deck-note">
-          Demo: slides are sent to Gemini, and cropped diagrams use the existing
+          Demo: slides are sent to an AI model through OpenRouter, and cropped diagrams use the existing
           OCR/AI reader.
         </p>
         <button className="btn" type="submit" disabled={busy}>

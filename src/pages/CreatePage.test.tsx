@@ -155,8 +155,9 @@ describe("/create: Chart", () => {
     for (const name of ["Extract with AI support", "Extract"]) {
       const button = await screen.findByRole("button", { name });
       const notice = document.getElementById(button.getAttribute("aria-describedby") ?? "");
-      expect(notice?.textContent).toMatch(/Gemini, through OpenRouter/);
-      expect(notice?.textContent).toMatch(/may not be private/);
+      expect(notice?.textContent).toMatch(/through OpenRouter/);
+      expect(notice?.textContent).toMatch(/zero data retention/);
+      expect(notice?.textContent).toMatch(/personal or confidential/);
       expect(notice?.textContent).toMatch(/only when the built-in reader is not sure/);
     }
   });

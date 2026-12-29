@@ -63,7 +63,7 @@ describe("ChartImageUploadPanel", () => {
     expect(radios.every((r) => !(r as HTMLInputElement).checked)).toBe(true);
     // The notice is tied to every choice, so it is read with each one.
     for (const r of radios) expect(r.getAttribute("aria-describedby")).toBeTruthy();
-    expect(screen.getByText(/may not be private/)).toBeTruthy();
+    expect(screen.getByText(/zero data retention/)).toBeTruthy();
 
     const read = screen.getByRole("button", { name: "Read chart" }) as HTMLButtonElement;
     expect(read.disabled).toBe(true);
