@@ -16,7 +16,7 @@ const REPO_LOAD_TIMEOUT_MS = 20_000;
 
 function getErrorMessage(e: unknown) {
   if (e instanceof DOMException && e.name === "AbortError") {
-    return "The server did not answer in time.";
+    return "The server did not answer in time. It may be starting up. Try again in a moment.";
   }
   if (e instanceof Error) return e.message;
   return String(e);
