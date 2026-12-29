@@ -473,12 +473,9 @@ export default function CreatePage() {
 
               <p className="create-hint" id={`${id}-chart-file-help`}>
                 <strong>What happens next.</strong> A CSV file (data in rows and columns, with column
-                names in the first row) opens in the chart tool as a table. A picture of a chart (PNG,
-                JPEG or WebP) opens there too and is read into a table. The built-in reader keeps the
-                picture on our servers. If you are signed in you may be asked whether an AI model
-                (Google&rsquo;s Gemini, through OpenRouter) may read it instead, which sends the picture
-                to those services. That only happens if you choose it, with a button below, after you
-                pick a picture.
+                names in the first row) opens in the chart tool as a table. A picture of a chart opens
+                there too and is read into a table. If you are signed in you may be asked whether an AI
+                model may read the picture. That only happens if you choose it.
               </p>
 
               {chartFileError && (
@@ -497,9 +494,9 @@ export default function CreatePage() {
                     <>
                       <strong>How should this picture be read?</strong>{" "}
                       {readerPolicy.useLocal
-                        ? "“Extract” uses the built-in reader, which keeps the picture on our servers. “Extract with AI support” tries the built-in reader first and sends the picture to Google’s Gemini, through OpenRouter, only when the built-in reader is not sure. "
-                        : "“Extract with AI support” sends the picture to Google’s Gemini, through OpenRouter. "}
-                      Those services may log or keep it, so it may not be private. Do not use it for a picture
+                        ? "“Extract” uses the built-in reader, which keeps the picture on our servers. “Extract with AI support” tries the built-in reader first and sends the picture to an AI model, through OpenRouter, only when the built-in reader is not sure. "
+                        : "“Extract with AI support” sends the picture to an AI model, through OpenRouter. "}
+                      We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Even so, do not use it for a picture
                       with personal or confidential information. You can enter the data as a CSV file instead.
                     </>
                   ) : (
@@ -613,10 +610,10 @@ export default function CreatePage() {
 
               <p className="create-hint" id={`${id}-dataflow`}>
                 <strong>Where your image goes.</strong> To turn it into a diagram we send it to Google
-                Cloud Vision, to read the text, and to an AI model (Google&rsquo;s Gemini, through
-                OpenRouter), to work out the arrows. Those services may log or keep it, so it may not
-                be private. Do not upload an image with personal or confidential information. To avoid
-                this, write the diagram as text with the Markdown editor.
+                Cloud Vision, to read the text, and to an AI model (through
+                OpenRouter), to work out the arrows. We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Google Cloud Vision is
+                separate and is not covered by that setting. Do not upload an image with personal or
+                confidential information. To avoid this, write the diagram as text with the Markdown editor.
               </p>
 
               <div className="create-actions">

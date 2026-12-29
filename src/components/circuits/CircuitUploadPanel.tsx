@@ -204,8 +204,8 @@ export default function CircuitUploadPanel({ name, sharing, options }: Props) {
 
       <p className="create-hint" id={`${id}-dataflow`}>
         <strong>Where your picture goes.</strong> To read the circuit we send the picture to an AI
-        model ({model}, through OpenRouter). Those services may log or keep it, so it may not be
-        private. Do not upload a picture with personal or confidential information. The AI model can
+        model ({model}, through OpenRouter). We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Even so, do not upload a picture with
+        personal or confidential information. The AI model can
         misread a wire or a gate, so check the circuit in the editor before you share it.
       </p>
 

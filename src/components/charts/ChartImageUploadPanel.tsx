@@ -1,5 +1,5 @@
 // src/components/charts/ChartImageUploadPanel.tsx
-// Read a chart image into a table. The AI model (Gemini, through OpenRouter) is used only when
+// Read a chart image into a table. The AI model (through OpenRouter) is used only when
 // the person has chosen it; the built-in reader keeps the image on our servers.
 import { useEffect, useId, useRef, useState } from "react";
 import type { ParsedDataset } from "../../types/types";
@@ -125,7 +125,7 @@ export function ChartImageUploadPanel({ signedIn, onExtracted, initialFile = nul
         text:
           `Read ${rows} ${rows === 1 ? "row" : "rows"} and ${cols} ${cols === 1 ? "column" : "columns"} ` +
           (result.sent_to_ai_model
-            ? "using the AI model (the image was sent to Google's Gemini model through OpenRouter)."
+            ? "using the AI model (the image was sent to OpenRouter and the company that runs the model)."
             : "with the built-in reader (the image was not sent to a third party)."),
       });
       onExtracted(
@@ -214,9 +214,9 @@ export function ChartImageUploadPanel({ signedIn, onExtracted, initialFile = nul
             <fieldset disabled={busy}>
               <legend>How should this chart be read?</legend>
               <p id={noticeId} className="hint">
-                The AI model is Google&rsquo;s Gemini, reached through OpenRouter. Choosing it sends your
-                image to those services. It leaves our servers and may be logged or kept by them, so it
-                may not be private. Do not use it for an image with personal or confidential information.
+                The AI model is reached through OpenRouter. Choosing it sends your image to OpenRouter and to
+                the company that runs the model. We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Even so, do not use it for
+                an image with personal or confidential information.
               </p>
               {useLocal && (
                 <label style={{ display: "block" }}>
@@ -242,8 +242,8 @@ export function ChartImageUploadPanel({ signedIn, onExtracted, initialFile = nul
                   aria-describedby={noticeId}
                 />{" "}
                 {useLocal
-                  ? "Built-in reader, and the AI model when the built-in reader is not sure. The image may be sent to Gemini."
-                  : "Use the AI model. The image is sent to Gemini."}
+                  ? "Built-in reader, and the AI model when the built-in reader is not sure. The image may be sent to the AI model."
+                  : "Use the AI model. The image is sent to the AI model."}
               </label>
               {!useLocal && (
                 <label style={{ display: "block" }}>

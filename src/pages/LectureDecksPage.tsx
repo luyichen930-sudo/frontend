@@ -156,7 +156,7 @@ export default function LectureDecksPage() {
         <p className="deck-hint" id={`${id}-dataflow`}>
           <strong>Where your slides go.</strong> The slides are stored with your account. To find and read
           circuits, each slide (and each box you draw) is sent to an AI model ({modelDisplayName(model)}, through
-          OpenRouter), which may log or keep it. Do not use slides with personal or confidential information.
+          OpenRouter). We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Even so, do not use slides with personal or confidential information.
         </p>
         {aiReady === false && (
           <p className="deck-warning">
