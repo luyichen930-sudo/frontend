@@ -4,7 +4,7 @@ import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import { safeMarkdownComponents } from "../../lib/safeMarkdown";
 import rehypeMath from "../../math/rehypeMath";
 import { maskMath } from "../../math/segments";
-import { MathSpan } from "../access-reps/MathFormula";
+import { MathSpan } from "../../components/access-reps/MathFormula";
 
 // MDEditor adds each heading anchor as <a aria-hidden="true" tabindex="-1">. The default schema strips
 // aria-hidden, which would leave an empty link that screen readers announce on every heading.

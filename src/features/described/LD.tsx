@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useAuth } from '../auth/AuthProvider';
-import { apiFetch, publicFetch } from '../lib/api';
-import MarkdownSummaryEditor from '../components/MarkdownSummaryEditor';
-import QRCodeGenerator from '../components/access-reps/QRCode';
-import HtmlSnippet from '../components/longdesc/HtmlSnippet';
+import { useAuth } from '../../auth/AuthProvider';
+import { apiFetch, publicFetch } from '../../lib/api';
+import MarkdownSummaryEditor from '../../components/MarkdownSummaryEditor';
+import QRCodeGenerator from '../../components/access-reps/QRCode';
+import HtmlSnippet from '../../components/longdesc/HtmlSnippet';
 
-import './styles/LD.css';
+import './LD.css';
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL;

@@ -12,7 +12,7 @@ import AltTextGuidancePage from "../pages/Guidance";
 import Resources from "../pages/Resources";
 import AuthPage from "../pages/AuthPage";
 import AuthCallback from "../pages/AuthCallback";
-import LD from "../pages/LD";
+import LD from "../features/described/LD";
 import PublicFlowchart from "../pages/PublicFlowchart";
 import PublicFlowchartJsonPage from "../pages/PublicFlowchartJsonPage";
 import PublicRepoPage from "../pages/PublicRepoPage";
@@ -36,7 +36,7 @@ import GrafariPlaygroundPage from "../grafari/pages/GrafariPlaygroundPage";
 import VizResultsPage from "../grafari/pages/VizResultsPage";
 
 // Longdesc viewer
-import LongDescViewer from "../components/longdesc/LongDescViewer";
+import LongDescViewer from "../features/described/LongDescViewer";
 
 
 const RequireAuth = ({ children }: { children: React.ReactNode }) => (
