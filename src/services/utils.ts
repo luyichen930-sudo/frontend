@@ -2,10 +2,10 @@
 import type { FlowchartData, ReactFlowResult, NodeData, EdgeData } from '../types/types';
 
 //import type { Node, Edge, MarkerType } from '@xyflow/react';
-import type { ShapeNode } from '../components/react-flow/shape/types';
-import type { EditableEdge } from '../components/react-flow/editable-edge';
-import { Algorithm } from '../components/react-flow/editable-edge/constants';
-import type { ShapeType } from '../components/react-flow/shape/types';
+import type { ShapeNode } from '../features/diagrams/react-flow/shape/types';
+import type { EditableEdge } from '../features/diagrams/react-flow/editable-edge';
+import { Algorithm } from '../features/diagrams/react-flow/editable-edge/constants';
+import type { ShapeType } from '../features/diagrams/react-flow/shape/types';
 
 
 type RawNode = {

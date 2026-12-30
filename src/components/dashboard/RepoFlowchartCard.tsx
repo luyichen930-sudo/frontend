@@ -2,7 +2,7 @@ import { useId } from "react";
 import "./dashboard.css";
 import { Link } from "react-router-dom";
 import FlowchartThumbnail from "./FlowchartThumbnail";
-import { diagramTypeLabel, normalizeDiagramType } from "../../arboretum/diagramTypes";
+import { diagramTypeLabel, normalizeDiagramType } from "../../imageTypes/diagramTypes";
 
 export type RepoFlowchartRow = {
   flowchart_id: string;

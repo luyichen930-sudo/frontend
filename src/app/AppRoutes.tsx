@@ -6,26 +6,26 @@ import ProtectedRoute from "../components/ProtectedRoute";
 // Public pages
 import Home from "../pages/Home";
 import About from "../pages/About";
-import Charts from "../pages/Charts";
-import ChartPermalinkPage from "../pages/ChartPermalinkPage";
+import Charts from "../features/charts/pages/Charts";
+import ChartPermalinkPage from "../features/charts/pages/ChartPermalinkPage";
 import AltTextGuidancePage from "../pages/Guidance";
 import Resources from "../pages/Resources";
 import AuthPage from "../pages/AuthPage";
 import AuthCallback from "../pages/AuthCallback";
-import LD from "../pages/LD";
+import LD from "../features/described/LD";
 import PublicFlowchart from "../pages/PublicFlowchart";
 import PublicFlowchartJsonPage from "../pages/PublicFlowchartJsonPage";
 import PublicRepoPage from "../pages/PublicRepoPage";
-import PublicDeckPage from "../pages/PublicDeckPage";
+import PublicDeckPage from "../features/decks/pages/PublicDeckPage";
 
 // Private pages
 import Dashboard from "../pages/Dashboard";
 import AccountPage from "../pages/AccountPage";
 import CreatePage from "../pages/CreatePage";
-import SlideDeckUploadPage from "../pages/SlideDeckUploadPage";
-import SlideDeckResultsPage from "../pages/SlideDeckResultsPage";
-import LectureDecksPage from "../pages/LectureDecksPage";
-import LectureDeckPage from "../pages/LectureDeckPage";
+import SlideDeckUploadPage from "../features/decks/slide-decks-demo/SlideDeckUploadPage";
+import SlideDeckResultsPage from "../features/decks/slide-decks-demo/SlideDeckResultsPage";
+import LectureDecksPage from "../features/decks/pages/LectureDecksPage";
+import LectureDeckPage from "../features/decks/pages/LectureDeckPage";
 import DiagramEditorPage from "../pages/DiagramEditorPage";
 import TryPage from "../pages/TryPage";
 import PermalinkContent from "../components/access-reps/PermalinkContent";
@@ -36,7 +36,7 @@ import GrafariPlaygroundPage from "../grafari/pages/GrafariPlaygroundPage";
 import VizResultsPage from "../grafari/pages/VizResultsPage";
 
 // Longdesc viewer
-import LongDescViewer from "../components/longdesc/LongDescViewer";
+import LongDescViewer from "../features/described/LongDescViewer";
 
 
 const RequireAuth = ({ children }: { children: React.ReactNode }) => (

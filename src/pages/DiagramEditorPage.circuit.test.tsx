@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
-import halfAdder from "../components/access-reps/circuit/fixtures/half-adder.json";
+import halfAdder from "../features/circuits/views/fixtures/half-adder.json";
 
 vi.mock("../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
 vi.mock("../lib/logResearchEvent", () => ({ logResearchEvent: vi.fn() }));

@@ -10,8 +10,8 @@ import {
   normalizeDiagramType,
   supportsImageUpload,
   supportsTextEditing,
-} from "../arboretum/diagramTypes";
-import type { DiagramType } from "../arboretum/diagramTypes";
+} from "../imageTypes/diagramTypes";
+import type { DiagramType } from "../imageTypes/diagramTypes";
 import {
   DEFAULT_SHARING,
   IMAGE_SHARING_HELP,
@@ -19,12 +19,12 @@ import {
   type Sharing,
 } from "../lib/sharing";
 import { clearLatestDiagramCache } from "../lib/editorCache";
-import { MARKDOWN_EXAMPLES } from "../lib/mermaidText";
-import { CHART_FILE_ACCEPT, chartFileKind } from "../components/charts/chartFileKind";
-import { extractionPolicy, type ExtractionOptions } from "../components/charts/chartExtractionPolicy";
-import CircuitUploadPanel from "../components/circuits/CircuitUploadPanel";
-import { getCircuitOptions } from "../services/circuits";
-import type { CircuitOptions } from "../types/circuit";
+import { MARKDOWN_EXAMPLES } from "../features/diagrams/mermaidText";
+import { CHART_FILE_ACCEPT, chartFileKind } from "../features/charts/components/chartFileKind";
+import { extractionPolicy, type ExtractionOptions } from "../features/charts/components/chartExtractionPolicy";
+import CircuitUploadPanel from "../features/circuits/CircuitUploadPanel";
+import { getCircuitOptions } from "../features/circuits/circuits";
+import type { CircuitOptions } from "../features/circuits/circuit";
 import "./styles/CreatePage.css";
 
 type JobResult = {

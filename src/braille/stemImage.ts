@@ -4,7 +4,7 @@ import type { FlowchartData } from "../types/types";
 import { buildBrailleDocument, type BrailleDocument } from "./document";
 import { flowchartKey } from "./tactileKey";
 import { splitMath } from "../math/segments";
-import { circuitOf } from "../lib/circuitData";
+import { circuitOf } from "../features/circuits/circuitData";
 
 export type StemImageBrailleInput = {
   title?: string | null;

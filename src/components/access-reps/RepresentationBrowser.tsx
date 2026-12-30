@@ -1,24 +1,24 @@
 import React, { Suspense, useMemo, useState } from "react";
 import type { FlowchartData } from "../../types/types";
-import { isDataStructure, normalizeDiagramType } from "../../arboretum/diagramTypes";
-import { viewsForType } from "../../arboretum/views";
-import type { ViewId } from "../../arboretum/views";
+import { isDataStructure, normalizeDiagramType } from "../../imageTypes/diagramTypes";
+import { viewsForType } from "../../imageTypes/views";
+import type { ViewId } from "../../imageTypes/views";
 import AccessibleTable from "./AccessibleTable";
 import NavigableList from "./NavigableList";
 import AccessibleMarkdown from "./AccessibleMarkdown";
 import Tactile from "./TactileRenderer";
 import AltTextView from "./AltTextView";
 import BrailleView from "./BrailleView";
-import { TypedNavigable, TypedTable, TypedTactile, tactileViewHasKey } from "./typed/TypedViews";
-import { circuitOf } from "../../lib/circuitData";
-import CircuitExplore from "./circuit/CircuitExplore";
-import CircuitConnections from "./circuit/CircuitConnections";
-import { CircuitTiming, CircuitTruthTable } from "./circuit/CircuitTables";
-import CircuitTactile from "./circuit/CircuitTactile";
-import CircuitLatex, { CircuitPicture } from "./circuit/CircuitLatex";
+import { TypedNavigable, TypedTable, TypedTactile, tactileViewHasKey } from "../../features/diagrams/views/TypedViews";
+import { circuitOf } from "../../features/circuits/circuitData";
+import CircuitExplore from "../../features/circuits/views/CircuitExplore";
+import CircuitConnections from "../../features/circuits/views/CircuitConnections";
+import { CircuitTiming, CircuitTruthTable } from "../../features/circuits/views/CircuitTables";
+import CircuitTactile from "../../features/circuits/views/CircuitTactile";
+import CircuitLatex, { CircuitPicture } from "../../features/circuits/views/CircuitLatex";
 
 // A saved chart draws with the chart libraries, so they load only when one is opened.
-const ChartRowView = React.lazy(() => import("./ChartRowView"));
+const ChartRowView = React.lazy(() => import("../../features/charts/ChartRowView"));
 
 type Props = {
   data: FlowchartData;

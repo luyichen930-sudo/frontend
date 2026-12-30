@@ -1,9 +1,9 @@
 // The Braille view and the Export braille file must agree on whether the file includes the
 // tactile graphic's key, and downloads share one file-name rule.
 import { describe, expect, it } from "vitest";
-import { tactileViewHasKey } from "./typed/TypedViews";
+import { tactileViewHasKey } from "../../features/diagrams/views/TypedViews";
 import { fileNameBase } from "../exports/export-utils";
-import { parseMermaidText } from "../../lib/mermaidText";
+import { parseMermaidText } from "../../features/diagrams/mermaidText";
 import type { FlowchartData } from "../../types/types";
 
 const flowchart = parseMermaidText(
