@@ -6,9 +6,9 @@
 
 import { ApiError, apiFetch, apiUpload, publicFetch } from "../lib/api";
 import type { Sharing } from "../lib/sharing";
-import type { CircuitResult } from "../types/circuit";
+import type { CircuitResult } from "../features/circuits/circuit";
 import type { FlowchartData } from "../types/types";
-import { pollJob } from "./circuits";
+import { pollJob } from "../features/circuits/circuits";
 
 export type DeckStage = "finding" | "boxes" | "review" | "overview";
 export type SlideStatus = "new" | "finding" | "found" | "confirmed" | "error";

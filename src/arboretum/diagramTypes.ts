@@ -3,7 +3,7 @@
  * pipeline produces). The data-structure types come from Arboretum
  * (https://github.com/ritesh-kanchi/Arboretum) and use its renderers and descriptions.
  * "circuit" is a digital logic circuit: read from a picture by the circuit pipeline, stored with
- * its netlist (see src/types/circuit.ts), and shown with its own views.
+ * its netlist (see src/features/circuits/circuit.ts), and shown with its own views.
  * "chart" (a data table plus the settings that draw and play it) and "described" (a picture with only
  * alt text and a long description) are saved the same way but are not made in the diagram editor.
  */

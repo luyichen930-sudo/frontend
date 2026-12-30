@@ -1,8 +1,8 @@
 import React, { useId, useState } from "react";
-import type { CircuitData } from "../../../types/circuit";
-import { downloadTextFile, fileNameBase } from "../../exports/export-utils";
+import type { CircuitData } from "../circuit";
+import { downloadTextFile, fileNameBase } from "../../../components/exports/export-utils";
 import { svgDataUrl } from "./circuitGraph";
-import "../styles/Tactile.css";
+import "../../../components/access-reps/styles/Tactile.css";
 import "./circuit.css";
 
 type Props = {

@@ -3,7 +3,7 @@
 // sentences. Ported from the capstone's views.js so the wording matches what was tested with
 // screen reader users.
 
-import type { CircuitIR, IRNode, TimingDiagram, TruthTable } from "../../../types/circuit";
+import type { CircuitIR, IRNode, TimingDiagram, TruthTable } from "../circuit";
 
 export type Link = {
   id: string;

@@ -4,7 +4,7 @@ import SharingControl from "../components/SharingControl";
 import DeckBoxEditor, { type EditBox } from "../components/lecture-decks/DeckBoxEditor";
 import DeckReviewCard from "../components/lecture-decks/DeckReviewCard";
 import DeckSlidesChanged from "../components/lecture-decks/DeckSlidesChanged";
-import { circuitProblems, isStopped } from "../services/circuits";
+import { circuitProblems, isStopped } from "../features/circuits/circuits";
 import {
   createLimiter,
   deleteDeck,

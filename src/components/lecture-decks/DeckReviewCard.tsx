@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { circuitOf, descriptionMarkdown } from "../../lib/circuitData";
-import { circuitProblems } from "../../services/circuits";
+import { circuitOf, descriptionMarkdown } from "../../features/circuits/circuitData";
+import { circuitProblems } from "../../features/circuits/circuits";
 import {
   MISSING_LABEL,
   confirmDiagram,
@@ -12,7 +12,7 @@ import {
   type DeckDiagram,
   type DeckDiagramDetail,
 } from "../../services/lectureDecks";
-import type { Netlist } from "../../types/circuit";
+import type { Netlist } from "../../features/circuits/circuit";
 import RepresentationBrowser from "../access-reps/RepresentationBrowser";
 import "./lectureDecks.css";
 

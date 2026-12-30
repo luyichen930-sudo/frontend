@@ -22,9 +22,9 @@ import { clearLatestDiagramCache } from "../lib/editorCache";
 import { MARKDOWN_EXAMPLES } from "../lib/mermaidText";
 import { CHART_FILE_ACCEPT, chartFileKind } from "../components/charts/chartFileKind";
 import { extractionPolicy, type ExtractionOptions } from "../components/charts/chartExtractionPolicy";
-import CircuitUploadPanel from "../components/circuits/CircuitUploadPanel";
-import { getCircuitOptions } from "../services/circuits";
-import type { CircuitOptions } from "../types/circuit";
+import CircuitUploadPanel from "../features/circuits/CircuitUploadPanel";
+import { getCircuitOptions } from "../features/circuits/circuits";
+import type { CircuitOptions } from "../features/circuits/circuit";
 import "./styles/CreatePage.css";
 
 type JobResult = {

@@ -29,7 +29,7 @@ import { normalizeSharing, type Sharing } from "../lib/sharing";
 import { normalizeDiagramType } from "../arboretum/diagramTypes";
 import type { DiagramType } from "../arboretum/diagramTypes";
 import { autoDescribe, checkDiagramType } from "../arboretum/autoDescription";
-import CircuitEditor, { type CircuitRecord } from "../components/circuits/CircuitEditor";
+import CircuitEditor, { type CircuitRecord } from "../features/circuits/CircuitEditor";
 import FixedShapeView, { type FixedShapeRecord } from "../components/editor/FixedShapeView";
 
 const createEmptyFlowchart = (): FlowchartData => ({ nodes: [], edges: [] });

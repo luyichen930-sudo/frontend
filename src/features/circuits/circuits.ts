@@ -4,9 +4,9 @@
 // until the page saves through POST or PUT /flowcharts, where the server rebuilds every view from
 // the netlist again.
 
-import { ApiError, apiFetch, apiUpload, publicFetch } from "../lib/api";
-import type { CircuitData, CircuitOptions, CircuitResult, Netlist } from "../types/circuit";
-import type { FlowchartData } from "../types/types";
+import { ApiError, apiFetch, apiUpload, publicFetch } from "../../lib/api";
+import type { CircuitData, CircuitOptions, CircuitResult, Netlist } from "./circuit";
+import type { FlowchartData } from "../../types/types";
 
 export type JobStatus = "queued" | "running" | "done" | "failed";
 type Job<T> = { status: JobStatus; result: T | null; error: string | null };
@@ -130,7 +130,7 @@ export function circuitProblems(e: unknown): string[] {
   return [e instanceof Error ? e.message : String(e)];
 }
 
-export { circuitOf } from "../lib/circuitData";
+export { circuitOf } from "./circuitData";
 
 const PROVIDERS: Record<string, string> = {
   anthropic: "Anthropic",

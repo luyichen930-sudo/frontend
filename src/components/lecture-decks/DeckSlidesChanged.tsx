@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { circuitProblems } from "../../services/circuits";
+import { circuitProblems } from "../../features/circuits/circuits";
 import {
   applyResync,
   cancelResync,

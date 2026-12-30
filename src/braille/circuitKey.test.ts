@@ -2,7 +2,7 @@
 // numbered flowchart key of the circuit's projection.
 import { describe, expect, it } from "vitest";
 import type { FlowchartData } from "../types/types";
-import halfAdder from "../components/access-reps/circuit/fixtures/half-adder.json";
+import halfAdder from "../features/circuits/views/fixtures/half-adder.json";
 import { stemImageBraille } from "./stemImage";
 import { buildBrailleDocument } from "./document";
 import { translateUeb } from "./ueb";

@@ -6,9 +6,9 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import type { FlowchartData } from "../../types/types";
-import type { Netlist } from "../../types/circuit";
-import halfAdder from "../access-reps/circuit/fixtures/half-adder.json";
-import { circuitOf, descriptionMarkdown } from "../../lib/circuitData";
+import type { Netlist } from "./circuit";
+import halfAdder from "./views/fixtures/half-adder.json";
+import { circuitOf, descriptionMarkdown } from "./circuitData";
 
 vi.mock("../../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
 vi.mock("../../lib/logResearchEvent", () => ({ logResearchEvent: vi.fn() }));
@@ -16,14 +16,14 @@ vi.mock("../../lib/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../lib/api")>()),
   apiFetch: vi.fn(),
 }));
-vi.mock("../../services/circuits", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../services/circuits")>()),
+vi.mock("./circuits", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./circuits")>()),
   editCircuitInWords: vi.fn(),
   previewCircuit: vi.fn(),
 }));
 
 import { ApiError, apiFetch } from "../../lib/api";
-import { editCircuitInWords, previewCircuit } from "../../services/circuits";
+import { editCircuitInWords, previewCircuit } from "./circuits";
 import CircuitEditor, { type CircuitRecord } from "./CircuitEditor";
 
 const json = halfAdder as unknown as FlowchartData;

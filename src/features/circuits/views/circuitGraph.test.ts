@@ -1,6 +1,6 @@
 // The sentences the Explore and Connections views read out, checked on circuits the backend built.
 import { describe, expect, it } from "vitest";
-import type { CircuitData } from "../../../types/circuit";
+import type { CircuitData } from "../circuit";
 import halfAdder from "./fixtures/half-adder.json";
 import toggle from "./fixtures/toggle.json";
 import {

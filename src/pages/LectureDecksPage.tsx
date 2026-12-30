@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { circuitProblems, getCircuitOptions, modelDisplayName } from "../services/circuits";
+import { circuitProblems, getCircuitOptions, modelDisplayName } from "../features/circuits/circuits";
 import {
   checkDeckFile,
   checkDeckLink,

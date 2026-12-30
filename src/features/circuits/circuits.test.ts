@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
-vi.mock("../lib/api", async () => {
-  const actual = await vi.importActual<typeof import("../lib/api")>("../lib/api");
+vi.mock("../../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
+vi.mock("../../lib/api", async () => {
+  const actual = await vi.importActual<typeof import("../../lib/api")>("../../lib/api");
   return { ApiError: actual.ApiError, apiFetch: vi.fn(), apiUpload: vi.fn(), publicFetch: vi.fn() };
 });
 
-import { ApiError, apiFetch, apiUpload, publicFetch } from "../lib/api";
+import { ApiError, apiFetch, apiUpload, publicFetch } from "../../lib/api";
 import {
   circuitOf,
   modelDisplayName,
@@ -19,7 +19,7 @@ import {
   previewCircuit,
   readCircuit,
 } from "./circuits";
-import type { Netlist } from "../types/circuit";
+import type { Netlist } from "./circuit";
 
 const netlist: Netlist = {
   is_logic_circuit: true,

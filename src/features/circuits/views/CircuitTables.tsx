@@ -1,7 +1,7 @@
 import React, { useId } from "react";
-import type { LogicAnalysis, TimingDiagram } from "../../../types/circuit";
+import type { LogicAnalysis, TimingDiagram } from "../circuit";
 import { signalSequences, whenIsEachOutputOne } from "./circuitGraph";
-import "../styles/AccessibleTable.css";
+import "../../../components/access-reps/styles/AccessibleTable.css";
 import "./circuit.css";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

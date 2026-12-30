@@ -13,8 +13,8 @@ vi.mock("../lib/api", () => ({
   ApiError: class ApiError extends Error {},
 }));
 vi.mock("../lib/logResearchEvent", () => ({ logResearchEvent: vi.fn() }));
-vi.mock("../services/circuits", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../services/circuits")>()),
+vi.mock("../features/circuits/circuits", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../features/circuits/circuits")>()),
   getCircuitOptions: vi.fn(),
   startCircuitRead: vi.fn(),
   pollJob: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock("../auth/AuthProvider", () => ({
 }));
 
 import { apiFetch, publicFetch } from "../lib/api";
-import { getCircuitOptions, pollJob, startCircuitRead } from "../services/circuits";
+import { getCircuitOptions, pollJob, startCircuitRead } from "../features/circuits/circuits";
 import CreatePage from "./CreatePage";
 
 const OPTIONS = {

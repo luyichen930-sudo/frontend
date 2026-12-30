@@ -16,9 +16,9 @@ import type {
   TimingDiagram,
   TruthTable,
   ValidationReport,
-} from "../types/circuit";
-import type { LongDescriptionSectionKey, LongDescriptionSections } from "../types/longDescription";
-import type { FlowchartData } from "../types/types";
+} from "./circuit";
+import type { LongDescriptionSectionKey, LongDescriptionSections } from "../../types/longDescription";
+import type { FlowchartData } from "../../types/types";
 
 type Loose<T> = { [K in keyof T]?: unknown };
 

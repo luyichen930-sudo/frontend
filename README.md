@@ -120,7 +120,7 @@ in the STEM image's `json_data.circuit`; every other view is rebuilt from the ne
 on each save (see the backend's `docs/circuits.md`). The type is offered on /create to someone
 signed in, and only when `GET /circuits/options` says this deployment can read circuits.
 
-- **Views** (`src/components/access-reps/circuit/`): Explore the circuit (a listbox of parts: Up and
+- **Views** (`src/features/circuits/views/`): Explore the circuit (a listbox of parts: Up and
   Down move through them, Left and Right follow the wires, and each part's name says what it connects
   to), Connections (one
   table row per part), Truth table or State table (with Boolean expressions, next-state equations
@@ -128,7 +128,7 @@ signed in, and only when `GET /circuits/options` says this deployment can read c
   swell-paper schematic and key page), LaTeX (CircuiTikZ code, and its picture where the server has
   TeX), plus the usual Summary, Alt text and Braille. SVGs are shown through `<img src="data:…">`,
   never inserted as markup.
-- **Editor** (`src/components/circuits/CircuitEditor.tsx`): check what was read against the
+- **Editor** (`src/features/circuits/CircuitEditor.tsx`): check what was read against the
   picture, change the circuit in words ("G2 is an OR gate") or as a netlist, and edit the alt text
   and long description. A circuit can't be switched to another type, or another type to a circuit.
 - **Braille**: a circuit's .brf carries the key lines of the backend's tactile graphic.

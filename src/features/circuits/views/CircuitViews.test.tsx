@@ -3,7 +3,7 @@
 // real table headers, and SVGs shown only as images.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import RepresentationBrowser from "../RepresentationBrowser";
+import RepresentationBrowser from "../../../components/access-reps/RepresentationBrowser";
 import type { FlowchartData } from "../../../types/types";
 import halfAdder from "./fixtures/half-adder.json";
 import toggle from "./fixtures/toggle.json";

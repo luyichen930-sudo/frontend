@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useParams } from "react-router-dom";
-import halfAdder from "../components/access-reps/circuit/fixtures/half-adder.json";
+import halfAdder from "../features/circuits/views/fixtures/half-adder.json";
 
 vi.mock("../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
 vi.mock("../lib/logResearchEvent", () => ({ logResearchEvent: vi.fn() }));
@@ -15,8 +15,8 @@ vi.mock("../lib/api", async (importOriginal) => ({
   apiUpload: vi.fn(),
   publicFetch: vi.fn(),
 }));
-vi.mock("../services/circuits", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../services/circuits")>()),
+vi.mock("../features/circuits/circuits", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../features/circuits/circuits")>()),
   getCircuitOptions: vi.fn(),
 }));
 vi.mock("../services/lectureDecks", async (importOriginal) => ({
@@ -38,7 +38,7 @@ vi.mock("../services/lectureDecks", async (importOriginal) => ({
 }));
 
 import { ApiError } from "../lib/api";
-import { getCircuitOptions } from "../services/circuits";
+import { getCircuitOptions } from "../features/circuits/circuits";
 import {
   confirmDiagram,
   createDeckFromLink,

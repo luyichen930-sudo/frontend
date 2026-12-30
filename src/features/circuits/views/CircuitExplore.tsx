@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useRef, useState } from "react";
-import type { CircuitIR } from "../../../types/circuit";
+import type { CircuitIR } from "../circuit";
 import { buildCircuitGraph, describePart } from "./circuitGraph";
 import "./circuit.css";
 

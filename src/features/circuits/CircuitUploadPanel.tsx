@@ -4,9 +4,9 @@ import { ApiError, apiFetch } from "../../lib/api";
 import { logResearchEvent } from "../../lib/logResearchEvent";
 import { clearLatestDiagramCache } from "../../lib/editorCache";
 import { IMAGE_SHARING_HELP, type Sharing } from "../../lib/sharing";
-import { isStopped, modelDisplayName, pollJob, startCircuitRead } from "../../services/circuits";
-import type { CircuitOptions, CircuitResult } from "../../types/circuit";
-import UploadJobStatus from "../upload/UploadJobStatus";
+import { isStopped, modelDisplayName, pollJob, startCircuitRead } from "./circuits";
+import type { CircuitOptions, CircuitResult } from "./circuit";
+import UploadJobStatus from "../../components/upload/UploadJobStatus";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
 const ACCEPTED = new Set(ACCEPT.split(","));

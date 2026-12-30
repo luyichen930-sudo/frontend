@@ -1,7 +1,7 @@
 import React, { useId, useMemo } from "react";
-import type { CircuitIR } from "../../../types/circuit";
+import type { CircuitIR } from "../circuit";
 import { buildCircuitGraph, drivenBy, drives } from "./circuitGraph";
-import "../styles/AccessibleTable.css";
+import "../../../components/access-reps/styles/AccessibleTable.css";
 import "./circuit.css";
 
 type Props = { ir: CircuitIR };

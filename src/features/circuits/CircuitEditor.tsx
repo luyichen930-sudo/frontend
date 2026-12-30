@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { apiFetch } from "../../lib/api";
-import { circuitOf, textWrittenByOwner } from "../../lib/circuitData";
+import { circuitOf, textWrittenByOwner } from "./circuitData";
 import { logResearchEvent } from "../../lib/logResearchEvent";
 import { normalizeSharing, type Sharing } from "../../lib/sharing";
 import {
@@ -14,13 +14,13 @@ import {
   circuitSavePayload,
   editCircuitInWords,
   previewCircuit,
-} from "../../services/circuits";
-import type { Netlist } from "../../types/circuit";
+} from "./circuits";
+import type { Netlist } from "./circuit";
 import type { LongDescriptionSectionKey, LongDescriptionSections } from "../../types/longDescription";
 import type { FlowchartData } from "../../types/types";
-import SharingControl from "../SharingControl";
-import RepresentationBrowser from "../access-reps/RepresentationBrowser";
-import { CircuitPicture } from "../access-reps/circuit/CircuitLatex";
+import SharingControl from "../../components/SharingControl";
+import RepresentationBrowser from "../../components/access-reps/RepresentationBrowser";
+import { CircuitPicture } from "./views/CircuitLatex";
 import "../../pages/styles/DiagramEditorPage.css";
 import "./circuitEditor.css";
 
