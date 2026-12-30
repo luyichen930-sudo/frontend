@@ -36,6 +36,9 @@ interface Props {
   /** How the person said, on /create, that the picture may be read. Set only by their pressing a
    *  button there. Without it a person with the AI model on offer is asked here, as before. */
   initialChoice?: "local" | "ai";
+  /** Told when the reading starts, finishes or fails, and which picture it is for, so the page can
+   *  show the picture and what is coming. The panel keeps doing the reading and the announcing. */
+  onReadState?: (state: { phase: "waiting" | "reading" | "done" | "failed"; file: File | null }) => void;
 }
 
 type Options = ExtractionOptions;
@@ -64,7 +67,7 @@ function messageOf(e: unknown, fallback: string) {
   return raw.replace(/^\d{3}[^:]*:\s*/, "") || fallback;
 }
 
-export function ChartImageUploadPanel({ signedIn, onExtracted, initialFile = null, initialChoice }: Props) {
+export function ChartImageUploadPanel({ signedIn, onExtracted, initialFile = null, initialChoice, onReadState }: Props) {
   const id = useId();
   const [options, setOptions] = useState<Options | "unavailable" | null>(null);
   const [file, setFile] = useState<File | null>(initialFile);
@@ -85,6 +88,12 @@ export function ChartImageUploadPanel({ signedIn, onExtracted, initialFile = nul
       cancelled = true;
     };
   }, []);
+
+  const phase = busy ? "reading" : status?.kind === "error" ? "failed" : status?.kind === "ok" ? "done" : "waiting";
+  useEffect(() => {
+    onReadState?.({ phase, file });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, file]);
 
   // What this person may use. Guests only ever get the built-in reader (the server enforces it).
   const known = options && options !== "unavailable" ? options : null;

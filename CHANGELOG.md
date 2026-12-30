@@ -6,6 +6,15 @@ API contract name the matching backend release.
 
 ## [Unreleased]
 
+### Changed
+- Audio Charts: when a picture of a chart arrives from Create, or is read on the page, the page now
+  leads with that picture. It shows the picture, a plain seconds counter while it is read, and a list of
+  what the reading will make (data table, visual chart, navigable chart, audio), each marked waiting and
+  then linked when ready. Example data, the CSV upload and the specification upload move behind one
+  disclosure, "Use example data, a CSV or a specification instead". The counter is not announced
+  (the reading panel still announces the start and the outcome once). The page is unchanged when no
+  picture is involved.
+
 ### Added
 - CI (GitHub Actions): lint, unit tests, type check and build on every pull request and every push to `main`.
 - Braille: a **Braille (.brf)** representation on shared pages and in the owner's preview, and

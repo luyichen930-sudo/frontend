@@ -8,6 +8,7 @@ import {
   ChartImageUploadPanel,
   type ChartExtractionResult,
 } from "../components/charts/ChartImageUploadPanel";
+import { ChartReadingView, type ReadPhase } from "../components/charts/ChartReadingView";
 import { ColumnMappingPanel } from "../components/charts/ColumnMappingPanel";
 import { SonificationPlayer } from "../components/charts/SonificationPlayer";
 import { PermalinkBar } from "../components/charts/PermalinkBar";
@@ -60,6 +61,19 @@ export default function Charts() {
 const [selectedPreset, setSelectedPreset] =
     useState<SonificationPresetId>("line");
    
+  // The picture being read, and how far along it is. Once a picture is on the go (or arrived from
+  // /create) the page leads with it, and the other ways in (example data, CSV, specification)
+  // move behind one disclosure.
+  const [readState, setReadState] = useState<{ phase: ReadPhase; file: File | null }>({
+    phase: "waiting",
+    file: startKind === "image" ? startFile : null,
+  });
+  const [focused, setFocused] = useState(startKind === "image");
+  const onReadState = React.useCallback((s: { phase: ReadPhase; file: File | null }) => {
+    setReadState(s);
+    if (s.phase !== "waiting") setFocused(true);
+  }, []);
+
   // A link describes the chart as it was saved, so editing anything makes the old one stale.
   useEffect(() => {
     setPermalinkUrl(null);
@@ -214,22 +228,7 @@ const [selectedPreset, setSelectedPreset] =
 };
 
 
-  return (
-    // The app shell already provides the page's one <main>; a second one is a duplicate landmark.
-    <div className="charts-page">
-      <div className="charts-header">
-        <h1>Audio Charts with <a href="https://see-mike-out.github.io/erie-editor/paper/">Erie</a></h1>
-        <p>
-          Upload a CSV or a picture of a chart, map your columns, and generate an Erie-based
-          sonification with a shareable permalink.
-        </p>
-      </div>
-
-      {error && (
-        <div role="alert" className="error-banner">
-          {error}
-        </div>
-      )}
+  const presetCard = (
           <section className="card" style={{ marginBottom: "1rem" }}>
         <h2>Chart type & preset</h2>
         <p className="hint">
@@ -282,28 +281,77 @@ const [selectedPreset, setSelectedPreset] =
 )}
 
       </section>
+  );
+
+  // The CSV and specification panels, and (when a picture leads) the presets, are other ways in.
+  const otherWays = (
+    <>
+      <CsvUploadPanel
+        onDatasetLoaded={handleDatasetLoaded}
+        initialFile={startKind === "csv" ? startFile : null}
+      />
+      <ChartSpecPanel
+        dataset={dataset}
+        activeName={spec?.fileName ?? null}
+        onLoaded={handleSpecLoaded}
+        onCleared={() => setSpec(null)}
+      />
+    </>
+  );
+
+  return (
+    // The app shell already provides the page's one <main>; a second one is a duplicate landmark.
+    <div className="charts-page">
+      <div className="charts-header">
+        <h1>Audio Charts with <a href="https://see-mike-out.github.io/erie-editor/paper/">Erie</a></h1>
+        <p>
+          Upload a CSV or a picture of a chart, map your columns, and generate an Erie-based
+          sonification with a shareable permalink.
+        </p>
+      </div>
+
+      {error && (
+        <div role="alert" className="error-banner">
+          {error}
+        </div>
+      )}
+      {!focused && presetCard}
 
       <section className="charts-layout">
         {/* Left side: Upload + mapping */}
         <div className="charts-left">
+          {focused && (
+            <ChartReadingView
+              file={readState.file}
+              phase={readState.phase}
+              rows={dataset?.rows.length ?? 0}
+              columns={dataset?.columns.length ?? 0}
+              outputs={{
+                table: !!dataset && dataset.rows.length > 0,
+                visual: !spec && !!dataset && !!config.valueColumn,
+                navigable: !!olliSpec,
+                audio: !!dataset && !!config.valueColumn,
+              }}
+            />
+          )}
+
           <ChartImageUploadPanel
             signedIn={!!user}
             onExtracted={handleChartImageRead}
+            onReadState={onReadState}
             initialFile={startKind === "image" ? startFile : null}
             initialChoice={startKind === "image" ? startChoice : undefined}
           />
 
-          <CsvUploadPanel
-            onDatasetLoaded={handleDatasetLoaded}
-            initialFile={startKind === "csv" ? startFile : null}
-          />
-
-          <ChartSpecPanel
-            dataset={dataset}
-            activeName={spec?.fileName ?? null}
-            onLoaded={handleSpecLoaded}
-            onCleared={() => setSpec(null)}
-          />
+          {focused ? (
+            <details className="charts-fold">
+              <summary>Use example data, a CSV or a specification instead</summary>
+              {presetCard}
+              {otherWays}
+            </details>
+          ) : (
+            otherWays
+          )}
 
           {dataset && (
             <ColumnMappingPanel
@@ -326,11 +374,13 @@ const [selectedPreset, setSelectedPreset] =
 
         {/* Right side: Sonification + permalink */}
         <div className="charts-right">
-          <SonificationPlayer
-            dataset={dataset}
-            config={config}
-            disabled={!dataset || !config.valueColumn}
-          />
+          <div id="chart-audio">
+            <SonificationPlayer
+              dataset={dataset}
+              config={config}
+              disabled={!dataset || !config.valueColumn}
+            />
+          </div>
           {spec && (
             <section className="card" aria-labelledby="visual-chart-spec-heading">
               <h2 id="visual-chart-spec-heading">Visual chart</h2>
@@ -343,7 +393,7 @@ const [selectedPreset, setSelectedPreset] =
           {!spec && dataset && config.valueColumn && (
         <section className="card">
             <div className="charts-card-header">
-          <h2>Visual chart</h2>
+          <h2 id="visual-chart-heading">Visual chart</h2>
           
     </div>
     
