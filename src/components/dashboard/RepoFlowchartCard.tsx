@@ -2,6 +2,7 @@ import { useId } from "react";
 import "./dashboard.css";
 import { Link } from "react-router-dom";
 import FlowchartThumbnail from "./FlowchartThumbnail";
+import { diagramTypeLabel, normalizeDiagramType } from "../../arboretum/diagramTypes";
 
 export type RepoFlowchartRow = {
   flowchart_id: string;
@@ -63,6 +64,7 @@ export default function RepoFlowchartCard({ row: r }: { row: RepoFlowchartRow })
             <span className="repo-chip repo-chip--public" title="Visible in public repository">
               ✓ Public example
             </span>
+            <span className="repo-chip">{diagramTypeLabel(normalizeDiagramType(r.flowchart_type))}</span>
             {r.guest && (
               <span className="repo-chip" title="Made without an account">
                 Guest

@@ -6,6 +6,19 @@ API contract name the matching backend release.
 
 ## [Unreleased]
 
+### Added
+- Charts and described images are now known image types, ready for the backend's `chart` and `described`
+  rows (backend 0.x, PR #16). The shared page `/p/<slug>` shows a chart with Summary, Alt text, Table,
+  Visual chart, Navigable chart and Sound, and a described image with Summary and Alt text. The Browse
+  type filter lists both, and Browse cards show each image's type. Charts load their chart code only when
+  one is opened.
+- Opening a chart or described image in the editor no longer fails to load as a flowchart: it shows the
+  same views read-only, says it can't be changed in the diagram editor yet, and links back to My images
+  and to the shared page. They can't be switched to or from another type.
+- Not done yet: making and editing charts and described images through these rows (the chart tool still
+  saves through `/charts`), and the single-image Create flow. Nothing makes one of these rows yet, so
+  nobody sees them until the later steps land.
+
 ### Changed
 - Audio Charts: when a picture of a chart arrives from Create, or is read on the page, the page now
   leads with that picture. It shows the picture, a plain seconds counter while it is read, and a list of

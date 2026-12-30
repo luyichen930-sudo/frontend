@@ -30,6 +30,7 @@ import { normalizeDiagramType } from "../arboretum/diagramTypes";
 import type { DiagramType } from "../arboretum/diagramTypes";
 import { autoDescribe, checkDiagramType } from "../arboretum/autoDescription";
 import CircuitEditor, { type CircuitRecord } from "../components/circuits/CircuitEditor";
+import FixedShapeView, { type FixedShapeRecord } from "../components/editor/FixedShapeView";
 
 const createEmptyFlowchart = (): FlowchartData => ({ nodes: [], edges: [] });
 
@@ -50,6 +51,10 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
   const [activeFlowchartId, setActiveFlowchartId] = useState<string | null>(null);
   // A saved circuit opens in the circuit editor instead; none of this page's editing applies.
   const [circuitRecord, setCircuitRecord] = useState<CircuitRecord | null>(null);
+  // A saved chart or described image can't be edited here either; it is shown, not loaded.
+  const [fixedRecord, setFixedRecord] = useState<{ record: FixedShapeRecord; type: "chart" | "described" } | null>(
+    null
+  );
 
   const [flowchartData, setFlowchartData] = useState<FlowchartData | null>(null);
   const [originalFlowchart, setOriginalFlowchart] = useState<FlowchartData | null>(null);
@@ -191,6 +196,11 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
         // Hand a circuit over before any flowchart state is set, so nothing here can autosave it.
         if (normalizeDiagramType(fc.flowchart_type) === "circuit") {
           setCircuitRecord(fc);
+          return;
+        }
+        const loadedType = normalizeDiagramType(fc.flowchart_type);
+        if (loadedType === "chart" || loadedType === "described") {
+          setFixedRecord({ record: fc, type: loadedType });
           return;
         }
         const incomingSummary = fc.summary ?? "";
@@ -877,6 +887,7 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
   const handleReUpload = () => navigate("/create");
 
   if (circuitRecord) return <CircuitEditor key={circuitRecord.flowchart_id} record={circuitRecord} />;
+  if (fixedRecord) return <FixedShapeView record={fixedRecord.record} type={fixedRecord.type} />;
 
   return (
     <div className="diagram-page">
