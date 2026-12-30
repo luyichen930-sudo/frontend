@@ -6,8 +6,8 @@ import ProtectedRoute from "../components/ProtectedRoute";
 // Public pages
 import Home from "../pages/Home";
 import About from "../pages/About";
-import Charts from "../pages/Charts";
-import ChartPermalinkPage from "../pages/ChartPermalinkPage";
+import Charts from "../features/charts/pages/Charts";
+import ChartPermalinkPage from "../features/charts/pages/ChartPermalinkPage";
 import AltTextGuidancePage from "../pages/Guidance";
 import Resources from "../pages/Resources";
 import AuthPage from "../pages/AuthPage";

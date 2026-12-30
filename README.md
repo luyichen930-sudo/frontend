@@ -110,7 +110,7 @@ After cloning, fetch it with `git submodule update --init`.
 
 Navigable charts on the Charts page use [Olli](https://github.com/umwelt-data/olli) from the
 MIT Visualization Group (BSD 3-Clause), installed from npm as `olli`.
-`src/olli/OlliView.tsx` is the only file that imports it. See [LICENSE](LICENSE) for the notice.
+`src/features/charts/olli/OlliView.tsx` is the only file that imports it. See [LICENSE](LICENSE) for the notice.
 
 ## Logic circuits
 

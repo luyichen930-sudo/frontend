@@ -18,7 +18,7 @@ import CircuitTactile from "../../features/circuits/views/CircuitTactile";
 import CircuitLatex, { CircuitPicture } from "../../features/circuits/views/CircuitLatex";
 
 // A saved chart draws with the chart libraries, so they load only when one is opened.
-const ChartRowView = React.lazy(() => import("./ChartRowView"));
+const ChartRowView = React.lazy(() => import("../../features/charts/ChartRowView"));
 
 type Props = {
   data: FlowchartData;

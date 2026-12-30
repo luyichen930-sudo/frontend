@@ -9,8 +9,8 @@ import { MemoryRouter } from "react-router-dom";
 // The views reach the API client, which would create a Supabase client; CI has no Supabase settings.
 vi.mock("../../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
 // recharts is ESM-only and the sound player needs the browser's audio; neither matters here.
-vi.mock("../charts/VisualChart", () => ({ default: () => <div>drawn chart</div> }));
-vi.mock("../charts/SonificationPlayer", () => ({ SonificationPlayer: () => <div>sound player</div> }));
+vi.mock("../../features/charts/components/VisualChart", () => ({ default: () => <div>drawn chart</div> }));
+vi.mock("../../features/charts/components/SonificationPlayer", () => ({ SonificationPlayer: () => <div>sound player</div> }));
 
 import RepresentationBrowser from "./RepresentationBrowser";
 import FixedShapeView from "../editor/FixedShapeView";

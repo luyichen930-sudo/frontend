@@ -20,8 +20,8 @@ import {
 } from "../lib/sharing";
 import { clearLatestDiagramCache } from "../lib/editorCache";
 import { MARKDOWN_EXAMPLES } from "../lib/mermaidText";
-import { CHART_FILE_ACCEPT, chartFileKind } from "../components/charts/chartFileKind";
-import { extractionPolicy, type ExtractionOptions } from "../components/charts/chartExtractionPolicy";
+import { CHART_FILE_ACCEPT, chartFileKind } from "../features/charts/components/chartFileKind";
+import { extractionPolicy, type ExtractionOptions } from "../features/charts/components/chartExtractionPolicy";
 import CircuitUploadPanel from "../features/circuits/CircuitUploadPanel";
 import { getCircuitOptions } from "../features/circuits/circuits";
 import type { CircuitOptions } from "../features/circuits/circuit";
