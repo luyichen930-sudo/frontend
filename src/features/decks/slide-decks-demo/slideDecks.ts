@@ -1,4 +1,4 @@
-import { autoDescribe } from "../../../arboretum/autoDescription";
+import { autoDescribe } from "../../diagrams/autoDescription";
 import type { FlowchartData } from "../../../types/types";
 import type { LongDescriptionSectionKey } from "../../../types/longDescription";
 import {

@@ -5,7 +5,7 @@ import { safeMarkdownComponents } from '../../lib/safeMarkdown';
 import rehypeMath from '../../math/rehypeMath';
 import { maskMath } from '../../math/segments';
 import { MathSpan } from './MathFormula';
-import { FlowchartViewer } from '../ReactFlowViewer';
+import { FlowchartViewer } from '../../features/diagrams/ReactFlowViewer';
 import type { FlowchartData } from '../../types/types';
 
 type Props = {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { diagramTypeLabel, normalizeDiagramType, ALL_TYPES } from "../arboretum/diagramTypes";
+import { diagramTypeLabel, normalizeDiagramType, ALL_TYPES } from "../imageTypes/diagramTypes";
 import RepoFlowchartCard, { type RepoFlowchartRow } from "../components/dashboard/RepoFlowchartCard";
 import { publicFetch } from "../lib/api";
 import "./styles/PublicRepoPage.css";

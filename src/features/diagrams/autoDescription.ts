@@ -1,8 +1,8 @@
-import type { FlowchartData } from "../types/types";
-import type { LongDescriptionSectionKey } from "../types/longDescription";
+import type { FlowchartData } from "../../types/types";
+import type { LongDescriptionSectionKey } from "../../types/longDescription";
 import { cleanLabel, nodePosition, readingOrder, toArboretumDiagram } from "./adapt";
-import type { DiagramType } from "./diagramTypes";
-import { diagramTypeLabel, isTreeType } from "./diagramTypes";
+import type { DiagramType } from "../../imageTypes/diagramTypes";
+import { diagramTypeLabel, isTreeType } from "../../imageTypes/diagramTypes";
 import {
   buildTree,
   traverseInOrder,

@@ -18,18 +18,18 @@ import {
 } from '@xyflow/react';
 
 import '@xyflow/react/dist/style.css';
-import type { FlowchartData } from '../types/types';
+import type { FlowchartData } from '../../types/types';
 import  {ShapeNodeEditor} from './react-flow/shape-node';
 import Sidebar from './react-flow/sidebar';
 import MiniMapNode from './react-flow/minimap-node';
 import { type ShapeNode, type ShapeType } from './react-flow/shape/types';
 import { EditableEdgeComponent } from './react-flow/editable-edge';
 import { ConnectionLine } from './react-flow/connection-line';
-import { useAppStore } from './store';
+import { useAppStore } from '../../components/store';
 import { type EditableEdge } from './react-flow/editable-edge';
 import { DEFAULT_ALGORITHM } from './react-flow/editable-edge/constants';
-import { extractRawFlowchartData,transformEditorFlowchartData } from '../services/utils.ts'
-import { logResearchEvent } from '../lib/logResearchEvent';
+import { extractRawFlowchartData,transformEditorFlowchartData } from '../../services/utils.ts'
+import { logResearchEvent } from '../../lib/logResearchEvent';
 
 const nodeTypes = {
   shape: ShapeNodeEditor,

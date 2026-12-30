@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MarkerType, type ConnectionLineComponentProps } from '@xyflow/react';
 
-import { useAppStore } from '../../store';
+import { useAppStore } from '../../../../components/store';
 import { getPath } from '../editable-edge';
 import { Algorithm, DEFAULT_ALGORITHM } from '../editable-edge/constants';
 

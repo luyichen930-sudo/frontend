@@ -1,4 +1,4 @@
-import type { FlowchartData } from "../types/types";
+import type { FlowchartData } from "../../types/types";
 
 /**
  * What counts as a change to the diagram's meaning: which nodes exist, their labels and shapes, and

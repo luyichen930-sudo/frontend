@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useCallback, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import QRCodeGenerator from './QRCode';
 import type { PermalinkProps } from '../../types/types';
-import { normalizeFlowchartJson } from '../../services/normalizeFlowchartJson';
+import { normalizeFlowchartJson } from '../../features/diagrams/normalizeFlowchartJson';
 import { apiFetch } from '../../lib/api';
 
 type PublishResponse = {

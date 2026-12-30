@@ -5,7 +5,7 @@
 // without a network call or AI. It does not try to cover all of Mermaid; unsupported lines are
 // reported as warnings rather than failing the whole parse.
 import dagre from "dagre";
-import type { EdgeData, FlowchartData, NodeData } from "../types/types";
+import type { EdgeData, FlowchartData, NodeData } from "../../types/types";
 
 export type ParsedMermaid = {
   data: FlowchartData;

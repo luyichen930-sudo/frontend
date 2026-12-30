@@ -12,7 +12,7 @@ import {
 import Shape from '../shape';
 import ShapeNodeToolbar from '../toolbar';
 import { type ShapeNode } from '../shape/types';
-import { logResearchEvent } from '../../../lib/logResearchEvent';
+import { logResearchEvent } from '../../../../lib/logResearchEvent';
 
 const handlePositions = [
   Position.Top,

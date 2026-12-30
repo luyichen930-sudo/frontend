@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import "../pages/styles/DiagramEditorPage.css";
 import type { FlowchartData } from "../types/types";
 import { ReactFlowProvider } from "@xyflow/react";
-import { UnifiedFlowApp } from "../components/ReactFlow";
+import { UnifiedFlowApp } from "../features/diagrams/ReactFlow";
 import { apiFetch } from "../lib/api";
 import { guestFetch } from "../lib/guest";
 import EditorToolbar, { type EditorMode } from "../components/editor/EditorToolbar";
@@ -11,9 +11,9 @@ import AccessibilityPanel from "../components/editor/AccessibilityPanel";
 import ImageTypeSelect from "../components/editor/ImageTypeSelect";
 import ShareToolbar from "../components/access-reps/ShareToolbar";
 import { jsonToMermaid } from "../services/utils";
-import { structuralSignature } from "../lib/structuralSignature";
-import { parseMermaidText, MARKDOWN_EXAMPLES } from "../lib/mermaidText";
-import { FlowchartViewer } from "../components/ReactFlowViewer";
+import { structuralSignature } from "../features/diagrams/structuralSignature";
+import { parseMermaidText, MARKDOWN_EXAMPLES } from "../features/diagrams/mermaidText";
+import { FlowchartViewer } from "../features/diagrams/ReactFlowViewer";
 import AccessibilityEditorModal from "../components/editor/AccessibilityEditorPanel";
 import type {
   LongDescriptionSections,
@@ -26,9 +26,9 @@ import {
 } from "../services/longDescription";
 import { logResearchEvent } from "../lib/logResearchEvent";
 import { normalizeSharing, type Sharing } from "../lib/sharing";
-import { normalizeDiagramType } from "../arboretum/diagramTypes";
-import type { DiagramType } from "../arboretum/diagramTypes";
-import { autoDescribe, checkDiagramType } from "../arboretum/autoDescription";
+import { normalizeDiagramType } from "../imageTypes/diagramTypes";
+import type { DiagramType } from "../imageTypes/diagramTypes";
+import { autoDescribe, checkDiagramType } from "../features/diagrams/autoDescription";
 import CircuitEditor, { type CircuitRecord } from "../features/circuits/CircuitEditor";
 import FixedShapeView, { type FixedShapeRecord } from "../components/editor/FixedShapeView";
 

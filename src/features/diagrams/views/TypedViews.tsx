@@ -6,10 +6,10 @@
 import React, { useMemo, useRef } from "react";
 import TreeView, { flattenTree } from "react-accessible-treeview";
 import type { FlowchartData } from "../../../types/types";
-import type { DiagramType } from "../../../arboretum/diagramTypes";
-import { isArrayType, isDataStructure, isTreeType } from "../../../arboretum/diagramTypes";
-import { toArboretumDiagram } from "../../../arboretum/adapt";
-import { downloadTextFile, fileNameBase } from "../../exports/export-utils";
+import type { DiagramType } from "../../../imageTypes/diagramTypes";
+import { isArrayType, isDataStructure, isTreeType } from "../../../imageTypes/diagramTypes";
+import { toArboretumDiagram } from "../adapt";
+import { downloadTextFile, fileNameBase } from "../../../components/exports/export-utils";
 import {
   buildTree,
   buildPositionTree,
@@ -20,8 +20,8 @@ import {
   letterSpacing,
   brailleOffset,
   PHANTOM_NODE_IDS,
-} from "../../../arboretum/vendor";
-import type { IRArray, IRLinkedList, IRNode, IRTree } from "../../../arboretum/vendor";
+} from "../vendor";
+import type { IRArray, IRLinkedList, IRNode, IRTree } from "../vendor";
 import "./typed.css";
 
 type Props = { type: DiagramType; data: FlowchartData; title?: string | null };

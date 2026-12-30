@@ -15,7 +15,7 @@ import { EdgeToolbar } from '../edge-toolbar';
 import { ControlPoint, type ControlPointData } from './ControlPoint';
 import { getPath, getControlPoints } from './path';
 import { Algorithm, COLORS } from './constants';
-import { logResearchEvent } from '../../../lib/logResearchEvent';
+import { logResearchEvent } from '../../../../lib/logResearchEvent';
 
 const useIdsForInactiveControlPoints = (points: ControlPointData[]) => {
   const ids = useRef<string[]>([]);

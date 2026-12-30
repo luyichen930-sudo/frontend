@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { arrowEnds, brailleDots, brailleWidth, layoutTactileFlowchart, BRAILLE_MM } from "./tactileLayout";
 import { flowchartKey } from "./tactileKey";
-import { parseMermaidText } from "../lib/mermaidText";
+import { parseMermaidText } from "../features/diagrams/mermaidText";
 import type { FlowchartData } from "../types/types";
 
 const scene = (data: FlowchartData, title = "") => layoutTactileFlowchart(data, flowchartKey(data), title)!;

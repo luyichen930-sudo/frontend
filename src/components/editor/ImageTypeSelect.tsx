@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { DIAGRAM_TYPES, SWITCHABLE_TYPES } from "../../arboretum/diagramTypes";
-import type { DiagramType } from "../../arboretum/diagramTypes";
+import { DIAGRAM_TYPES, SWITCHABLE_TYPES } from "../../imageTypes/diagramTypes";
+import type { DiagramType } from "../../imageTypes/diagramTypes";
 
 type Props = {
   value: DiagramType;

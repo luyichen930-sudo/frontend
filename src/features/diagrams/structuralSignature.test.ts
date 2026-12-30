@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { structuralSignature } from "./structuralSignature";
-import type { FlowchartData } from "../types/types";
+import type { FlowchartData } from "../../types/types";
 
 const base = (): FlowchartData => ({
   nodes: [

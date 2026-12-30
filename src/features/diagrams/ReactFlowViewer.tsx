@@ -11,11 +11,11 @@ import {
 } from '@xyflow/react';
 
 import '@xyflow/react/dist/style.css';
-import type { FlowchartData } from '../types/types';
+import type { FlowchartData } from '../../types/types';
 import {ShapeNodeViewer} from './react-flow/shape-node';
 import MiniMapNode from './react-flow/minimap-node';
 import { EditableEdgeComponent } from './react-flow/editable-edge';
-import { transformEditorFlowchartData } from '../services/utils';
+import { transformEditorFlowchartData } from '../../services/utils';
 
 const nodeTypes = {
   shape: ShapeNodeViewer,

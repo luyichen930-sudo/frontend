@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { autoDescribe, checkDiagramType } from "./autoDescription";
-import { parseMermaidText } from "../lib/mermaidText";
+import { parseMermaidText } from "./mermaidText";
 
 const parse = (t: string) => parseMermaidText(t).data;
 

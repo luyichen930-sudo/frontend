@@ -20,6 +20,12 @@ API contract name the matching backend release.
   nobody sees them until the later steps land.
 
 ### Changed
+- Code layout only, no change in behaviour or addresses: code for one kind of image now lives in
+  `src/features/<kind>/`. `circuits/` (editor, upload panel, views, service, types), `charts/` (pages,
+  components, services, sonification, the Olli outline), `diagrams/` (flowchart, tree, binary tree, linked
+  list and array: React Flow editor, Arboretum adapter, Mermaid text, views), `decks/` (lecture decks and
+  the older slide-deck demo) and `described/` (the open long description pages). Shared code stays where it
+  was; the image-type list and the views each type offers moved from `src/arboretum/` to `src/imageTypes/`.
 - Audio Charts: when a picture of a chart arrives from Create, or is read on the page, the page now
   leads with that picture. It shows the picture, a plain seconds counter while it is read, and a list of
   what the reading will make (data table, visual chart, navigable chart, audio), each marked waiting and

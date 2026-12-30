@@ -3,7 +3,7 @@
 // where to go to change them.
 import { Link } from "react-router-dom";
 import RepresentationBrowser from "../access-reps/RepresentationBrowser";
-import { diagramTypeLabel, type DiagramType } from "../../arboretum/diagramTypes";
+import { diagramTypeLabel, type DiagramType } from "../../imageTypes/diagramTypes";
 import type { FlowchartData } from "../../types/types";
 
 export type FixedShapeRecord = {

@@ -5,7 +5,7 @@ import {
   validateDeckFile,
   type DeckResult,
 } from "./slideDecks";
-import { autoDescribe } from "../../../arboretum/autoDescription";
+import { autoDescribe } from "../../diagrams/autoDescription";
 import type { FlowchartData } from "../../../types/types";
 
 const graph: FlowchartData = {

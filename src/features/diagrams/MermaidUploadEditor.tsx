@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import dagre from "dagre";
-import type { FlowchartData, NodeData, EdgeData } from "../types/types";
+import type { FlowchartData, NodeData, EdgeData } from "../../types/types";
 
 type ParsedGraph = {
   nodes: Array<{ id: string; label: string }>;

@@ -76,7 +76,7 @@ flowchart (the default), tree, binary tree, linked list, array, or 2D array. Log
 type too, chosen on /create (see [Logic circuits](#logic-circuits)). The
 type is stored with the STEM image (`flowchart_type`) and decides:
 
-- **Which representations are offered, and in what order** (`src/arboretum/views.ts`).
+- **Which representations are offered, and in what order** (`src/imageTypes/views.ts`).
 - **Which implementation draws each one.** Where our renderers and Arboretum's
   both make a view, the type picks the better one:
 
@@ -88,7 +88,7 @@ type is stored with the STEM image (`flowchart_type`) and decides:
   | Summary, Alt text | same for every type | same for every type |
 
 - **A no-AI description.** *Describe without AI* in the accessibility editor
-  (`src/arboretum/autoDescription.ts`) writes alt text and a long description from
+  (`src/features/diagrams/autoDescription.ts`) writes alt text and a long description from
   the STEM image alone: counts, start and end points, decisions and branches, every
   route, loops, and, for data structures, depth, traversal orders and per-node detail.
   It works for any flowchart and gives the same text every time.
@@ -101,7 +101,7 @@ Tree, list and array support builds on
 [Arboretum](https://github.com/ritesh-kanchi/Arboretum), created by Ritesh Kanchi, Kaija Frierson, Venkatesh Potluri, Ronald Metoyer, Jennifer Mankoff, Miya Natsuhara, and Matt X. Wang (MIT
 License; paper: [dl.acm.org/doi/10.1145/3772318.3791656](https://dl.acm.org/doi/10.1145/3772318.3791656)).
 It is included as a git submodule at `vendor/arboretum`, kept as a reference, and
-`src/arboretum/vendor.ts` is the only file that imports from it (its `lib/` for tree
+`src/features/diagrams/vendor.ts` is the only file that imports from it (its `lib/` for tree
 layout and the intermediate representation, and its braille generation). The
 navigable, table and tactile views for data structures follow its output designs.
 See [LICENSE](LICENSE) for the notice.

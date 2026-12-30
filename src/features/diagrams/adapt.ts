@@ -1,4 +1,4 @@
-import type { FlowchartData, NodeData, EdgeData } from "../types/types";
+import type { FlowchartData, NodeData, EdgeData } from "../../types/types";
 import {
   coreToTree,
   coreToLinkedList,
@@ -12,8 +12,8 @@ import type {
   IRMetadata,
   IRNode,
 } from "./vendor";
-import type { DiagramType } from "./diagramTypes";
-import { isDataStructure } from "./diagramTypes";
+import type { DiagramType } from "../../imageTypes/diagramTypes";
+import { isDataStructure } from "../../imageTypes/diagramTypes";
 
 /** Node labels come out of OCR with wrapping quotes and stray whitespace. */
 export function cleanLabel(raw: string | undefined | null, fallback = ""): string {
