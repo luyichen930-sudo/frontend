@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { Box } from "../../services/lectureDecks";
+import type { Box } from "../services/lectureDecks";
 import { MIN_SIDE as MIN, clampUnit as clamp, describeBox, fixBox, moveBox, newBoxKey } from "./boxGeometry";
 import "./lectureDecks.css";
 

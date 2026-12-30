@@ -16,16 +16,16 @@ import LD from "../features/described/LD";
 import PublicFlowchart from "../pages/PublicFlowchart";
 import PublicFlowchartJsonPage from "../pages/PublicFlowchartJsonPage";
 import PublicRepoPage from "../pages/PublicRepoPage";
-import PublicDeckPage from "../pages/PublicDeckPage";
+import PublicDeckPage from "../features/decks/pages/PublicDeckPage";
 
 // Private pages
 import Dashboard from "../pages/Dashboard";
 import AccountPage from "../pages/AccountPage";
 import CreatePage from "../pages/CreatePage";
-import SlideDeckUploadPage from "../pages/SlideDeckUploadPage";
-import SlideDeckResultsPage from "../pages/SlideDeckResultsPage";
-import LectureDecksPage from "../pages/LectureDecksPage";
-import LectureDeckPage from "../pages/LectureDeckPage";
+import SlideDeckUploadPage from "../features/decks/slide-decks-demo/SlideDeckUploadPage";
+import SlideDeckResultsPage from "../features/decks/slide-decks-demo/SlideDeckResultsPage";
+import LectureDecksPage from "../features/decks/pages/LectureDecksPage";
+import LectureDeckPage from "../features/decks/pages/LectureDeckPage";
 import DiagramEditorPage from "../pages/DiagramEditorPage";
 import TryPage from "../pages/TryPage";
 import PermalinkContent from "../components/access-reps/PermalinkContent";

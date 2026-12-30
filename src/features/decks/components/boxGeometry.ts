@@ -1,6 +1,6 @@
 // Boxes on a slide, in 0 to 1000 units across and down, top left to bottom right.
 
-import type { Box } from "../../services/lectureDecks";
+import type { Box } from "../services/lectureDecks";
 
 /** Smallest box side, in 0 to 1000 units. */
 export const MIN_SIDE = 20;

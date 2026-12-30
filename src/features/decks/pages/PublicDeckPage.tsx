@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ApiError, publicFetch } from "../lib/api";
+import { ApiError, publicFetch } from "../../../lib/api";
 import { getPublicDeck, type PublicDeck } from "../services/lectureDecks";
-import "../components/lecture-decks/lectureDecks.css";
+import "../components/lectureDecks.css";
 
 /** A picture from the slides, shown only when the TA chose to show them. */
 function SlidePicture({ endpoint, label }: { endpoint: string; label: string }) {

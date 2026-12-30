@@ -11,10 +11,10 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import axe from "axe-core";
 import SlideDeckUploadPage from "./SlideDeckUploadPage";
 import SlideDeckResultsPage from "./SlideDeckResultsPage";
-import { apiFetch, apiUpload } from "../lib/api";
-import type { DeckResult } from "../services/slideDecks";
+import { apiFetch, apiUpload } from "../../../lib/api";
+import type { DeckResult } from "./slideDecks";
 
-vi.mock("../lib/api", () => ({ apiFetch: vi.fn(), apiUpload: vi.fn() }));
+vi.mock("../../../lib/api", () => ({ apiFetch: vi.fn(), apiUpload: vi.fn() }));
 const fetchMock = vi.mocked(apiFetch);
 const uploadMock = vi.mocked(apiUpload);
 

@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { circuitProblems } from "../../features/circuits/circuits";
+import { circuitProblems } from "../../circuits/circuits";
 import {
   applyResync,
   cancelResync,
@@ -11,7 +11,7 @@ import {
   type LectureDeckDetail,
   type ResyncPlan,
   type ResyncSuggestion,
-} from "../../services/lectureDecks";
+} from "../services/lectureDecks";
 import "./lectureDecks.css";
 
 type Props = {

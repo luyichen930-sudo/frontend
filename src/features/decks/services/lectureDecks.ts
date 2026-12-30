@@ -4,11 +4,11 @@
 // reads each box (one job per box), reviews and confirms each circuit as its own STEM image, and
 // shares one page with students. Only the owner can use these routes, except the student page.
 
-import { ApiError, apiFetch, apiUpload, publicFetch } from "../lib/api";
-import type { Sharing } from "../lib/sharing";
-import type { CircuitResult } from "../features/circuits/circuit";
-import type { FlowchartData } from "../types/types";
-import { pollJob } from "../features/circuits/circuits";
+import { ApiError, apiFetch, apiUpload, publicFetch } from "../../../lib/api";
+import type { Sharing } from "../../../lib/sharing";
+import type { CircuitResult } from "../../circuits/circuit";
+import type { FlowchartData } from "../../../types/types";
+import { pollJob } from "../../circuits/circuits";
 
 export type DeckStage = "finding" | "boxes" | "review" | "overview";
 export type SlideStatus = "new" | "finding" | "found" | "confirmed" | "error";

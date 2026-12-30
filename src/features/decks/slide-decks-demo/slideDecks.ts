@@ -1,10 +1,10 @@
-import { autoDescribe } from "../arboretum/autoDescription";
-import type { FlowchartData } from "../types/types";
-import type { LongDescriptionSectionKey } from "../types/longDescription";
+import { autoDescribe } from "../../../arboretum/autoDescription";
+import type { FlowchartData } from "../../../types/types";
+import type { LongDescriptionSectionKey } from "../../../types/longDescription";
 import {
   buildLongDescriptionMarkdown,
   createEmptyLongDescriptionSections,
-} from "./longDescription";
+} from "../../../services/longDescription";
 
 export type DeckSummary = { id: string; filename: string; page_count: number };
 export type DeckDiagram = {

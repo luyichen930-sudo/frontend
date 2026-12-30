@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { apiFetch, apiUpload } from "../lib/api";
-import { validateDeckFile, type DeckSummary } from "../services/slideDecks";
-import "./styles/SlideDeck.css";
+import { apiFetch, apiUpload } from "../../../lib/api";
+import { validateDeckFile, type DeckSummary } from "./slideDecks";
+import "./SlideDeck.css";
 
 export default function SlideDeckUploadPage() {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { circuitProblems, getCircuitOptions, modelDisplayName } from "../features/circuits/circuits";
+import { circuitProblems, getCircuitOptions, modelDisplayName } from "../../circuits/circuits";
 import {
   checkDeckFile,
   checkDeckLink,
@@ -9,10 +9,10 @@ import {
   listDecks,
   type LectureDeck,
 } from "../services/lectureDecks";
-import { SHARING_OPTIONS } from "../lib/sharing";
-import { logResearchEvent } from "../lib/logResearchEvent";
-import "../components/lecture-decks/lectureDecks.css";
-import "../components/access-reps/styles/AccessibleTable.css";
+import { SHARING_OPTIONS } from "../../../lib/sharing";
+import { logResearchEvent } from "../../../lib/logResearchEvent";
+import "../components/lectureDecks.css";
+import "../../../components/access-reps/styles/AccessibleTable.css";
 
 const STAGE_TEXT: Record<LectureDeck["stage"], string> = {
   finding: "Finding circuits",

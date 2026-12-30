@@ -1,15 +1,15 @@
 // The lecture deck calls: what is sent, what is refused before sending, and the small helpers.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
-vi.mock("../lib/api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../lib/api")>()),
+vi.mock("../../../lib/supabaseClient", () => ({ supabase: {}, DEV_AUTH: true }));
+vi.mock("../../../lib/api", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../../lib/api")>()),
   apiFetch: vi.fn(),
   apiUpload: vi.fn(),
   publicFetch: vi.fn(),
 }));
 
-import { ApiError, apiFetch, apiUpload } from "../lib/api";
+import { ApiError, apiFetch, apiUpload } from "../../../lib/api";
 import {
   applyResync,
   checkDeckFile,

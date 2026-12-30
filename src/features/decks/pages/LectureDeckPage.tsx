@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import SharingControl from "../components/SharingControl";
-import DeckBoxEditor, { type EditBox } from "../components/lecture-decks/DeckBoxEditor";
-import DeckReviewCard from "../components/lecture-decks/DeckReviewCard";
-import DeckSlidesChanged from "../components/lecture-decks/DeckSlidesChanged";
-import { circuitProblems, isStopped } from "../features/circuits/circuits";
+import SharingControl from "../../../components/SharingControl";
+import DeckBoxEditor, { type EditBox } from "../components/DeckBoxEditor";
+import DeckReviewCard from "../components/DeckReviewCard";
+import DeckSlidesChanged from "../components/DeckSlidesChanged";
+import { circuitProblems, isStopped } from "../../circuits/circuits";
 import {
   createLimiter,
   deleteDeck,
@@ -20,9 +20,9 @@ import {
   type DeckStage,
   type LectureDeckDetail,
 } from "../services/lectureDecks";
-import type { Sharing } from "../lib/sharing";
-import "../components/lecture-decks/lectureDecks.css";
-import "../components/access-reps/styles/AccessibleTable.css";
+import type { Sharing } from "../../../lib/sharing";
+import "../components/lectureDecks.css";
+import "../../../components/access-reps/styles/AccessibleTable.css";
 
 /** How many slides or boxes are worked on at once. */
 const AT_ONCE = 3;

@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { apiFetch } from "../lib/api";
+import { apiFetch } from "../../../lib/api";
 import {
   deckLinksText,
   describeDeckDiagram,
   type DeckDiagram,
   type DeckResult,
-} from "../services/slideDecks";
-import "./styles/SlideDeck.css";
+} from "./slideDecks";
+import "./SlideDeck.css";
 
 function DiagramCard({ deckId, item }: { deckId: string; item: DeckDiagram }) {
   const [image, setImage] = useState("");

@@ -136,13 +136,13 @@ signed in, and only when `GET /circuits/options` says this deployment can read c
 ## Lecture decks
 
 A TA turns the circuits in a lecture's slides into accessible STEM images and shares one page with
-students (`/lecture-decks`, `src/pages/LectureDeckPage.tsx`):
+students (`/lecture-decks`, `src/features/decks/pages/LectureDeckPage.tsx`):
 
 1. **Add the slides**: a PDF, or a Google Slides, Google Drive, Dropbox or PDF link.
 2. **Find the circuits**: the AI model boxes each circuit, three slides at a time.
 3. **Check the boxes**: draw, move and resize boxes with a mouse (or a finger, after turning on
    Draw with touch, so the page still scrolls otherwise), the arrow keys (Shift to resize) or number
-   fields (`src/components/lecture-decks/DeckBoxEditor.tsx`).
+   fields (`src/features/decks/components/DeckBoxEditor.tsx`).
 4. **Review and confirm**: read each box, correct the text or the netlist, and confirm; each
    confirmed circuit becomes its own circuit STEM image.
 5. **Share**: the student page is `/d/<slug>` and needs no account. When the slides change, a linked
