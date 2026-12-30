@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import type { FlowchartData } from "../../types/types";
 import { isDataStructure, normalizeDiagramType } from "../../arboretum/diagramTypes";
 import { viewsForType } from "../../arboretum/views";
@@ -16,6 +16,9 @@ import CircuitConnections from "./circuit/CircuitConnections";
 import { CircuitTiming, CircuitTruthTable } from "./circuit/CircuitTables";
 import CircuitTactile from "./circuit/CircuitTactile";
 import CircuitLatex, { CircuitPicture } from "./circuit/CircuitLatex";
+
+// A saved chart draws with the chart libraries, so they load only when one is opened.
+const ChartRowView = React.lazy(() => import("./ChartRowView"));
 
 type Props = {
   data: FlowchartData;
@@ -54,7 +57,9 @@ const RepresentationBrowser: React.FC<Props> = ({
   const type = savedType === "circuit" && !circuit ? "flowchart" : savedType;
   // Data structures with short values print them on the tactile graphic in braille; everything
   // else gets the numbered graphic and a key, which the braille file then includes.
-  const hasKey = useMemo(() => tactileViewHasKey(type, data), [type, data]);
+  // Charts and described images have no tactile graphic, so they have no key either.
+  const wordsOrChart = type === "chart" || type === "described";
+  const hasKey = useMemo(() => (wordsOrChart ? false : tactileViewHasKey(type, data)), [type, data, wordsOrChart]);
   const sequential = !!circuit?.logic.sequential;
   const timing = !!circuit?.logic.timing;
   const views = useMemo(
@@ -92,7 +97,9 @@ const RepresentationBrowser: React.FC<Props> = ({
 
       <div style={{ marginTop: 24, textAlign: "left" }}>
         {view === "summary" &&
-          (circuit ? (
+          (wordsOrChart ? (
+            <AccessibleMarkdown content={summary} imageDataUrl={imageDataUrl} imageAlt={shortAlt ?? ""} />
+          ) : circuit ? (
             // The picture is the one the person uploaded, or else the one we drew of the circuit.
             <>
               {!imageDataUrl && (
@@ -111,7 +118,13 @@ const RepresentationBrowser: React.FC<Props> = ({
             />
           ))}
         {view === "alt" && <AltTextView shortAlt={shortAlt} title={title} editPath={editPath} />}
-        {circuit ? (
+        {type === "chart" ? (
+          (view === "table" || view === "visual" || view === "navigable" || view === "sound") && (
+            <Suspense fallback={<p role="status">Loading chart…</p>}>
+              <ChartRowView data={data} view={view} title={title} />
+            </Suspense>
+          )
+        ) : circuit ? (
           <>
             {view === "navigable" && <CircuitExplore ir={circuit.ir} />}
             {view === "connections" && <CircuitConnections ir={circuit.ir} />}

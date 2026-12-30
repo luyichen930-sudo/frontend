@@ -11,7 +11,10 @@ export type ViewId =
   // Logic circuits only.
   | "connections"
   | "timing"
-  | "latex";
+  | "latex"
+  // Charts only.
+  | "visual"
+  | "sound";
 
 export type ViewOption = { value: ViewId; label: string };
 
@@ -23,6 +26,8 @@ const NAV_LABEL: Record<DiagramType, string> = {
   arr: "Navigable Array",
   "2arr": "Navigable Grid",
   circuit: "Explore the circuit",
+  chart: "Navigable chart",
+  described: "Navigable",
 };
 
 /**
@@ -76,6 +81,22 @@ export function viewsForType(
       braille,
     ];
   }
+
+  // A chart is its data in a table, a drawn chart, an outline to walk, and sound; the written
+  // summary and alt text come first like the other types.
+  if (type === "chart") {
+    return [
+      summary,
+      alt,
+      table,
+      { value: "visual", label: "Visual chart" },
+      navigable,
+      { value: "sound", label: "Sound" },
+    ];
+  }
+
+  // A described image has only its words.
+  if (type === "described") return [summary, alt];
 
   return isDataStructure(type)
     ? [navigable, table, tactile, summary, alt, braille]

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { diagramTypeLabel, normalizeDiagramType, DIAGRAM_TYPES } from "../arboretum/diagramTypes";
+import { diagramTypeLabel, normalizeDiagramType, ALL_TYPES } from "../arboretum/diagramTypes";
 import RepoFlowchartCard, { type RepoFlowchartRow } from "../components/dashboard/RepoFlowchartCard";
 import { publicFetch } from "../lib/api";
 import "./styles/PublicRepoPage.css";
@@ -67,7 +67,7 @@ export default function PublicRepoPage() {
 
   const types = useMemo(() => {
     const present = new Set(rows.map((r) => normalizeDiagramType(r.flowchart_type)));
-    return ["all", ...DIAGRAM_TYPES.map((t) => t.value).filter((v) => present.has(v))];
+    return ["all", ...ALL_TYPES.map((t) => t.value).filter((v) => present.has(v))];
   }, [rows]);
 
   const filtered = useMemo(() => {

@@ -13,6 +13,7 @@ import type {
   IRNode,
 } from "./vendor";
 import type { DiagramType } from "./diagramTypes";
+import { isDataStructure } from "./diagramTypes";
 
 /** Node labels come out of OCR with wrapping quotes and stray whitespace. */
 export function cleanLabel(raw: string | undefined | null, fallback = ""): string {
@@ -121,14 +122,14 @@ function rowsByPosition(nodes: NodeData[]): NodeData[][] {
 
 /**
  * Turn our flowchart JSON into Arboretum's intermediate representation for a data-structure
- * type. Returns null for plain flowcharts and circuits (they have no typed representation).
+ * type. Returns null for plain flowcharts, circuits, charts and described images (they have no typed representation).
  */
 export function toArboretumDiagram(
   type: DiagramType,
   data: FlowchartData,
   title = ""
 ): IRDiagram {
-  if (type === "flowchart" || type === "circuit") return null;
+  if (!isDataStructure(type)) return null;
   const meta: IRMetadata = { title, type, description: "" };
 
   switch (type) {

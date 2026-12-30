@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALL_TYPES,
   DIAGRAM_TYPES,
+  diagramTypeLabel,
+  isFixedShape,
   SWITCHABLE_TYPES,
   isCircuit,
   isDataStructure,
@@ -85,5 +88,35 @@ describe("sharing", () => {
   it("offers exactly public, link, private, with plain-language labels", () => {
     expect(SHARING_OPTIONS.map((o) => o.value)).toEqual(["public", "link", "private"]);
     expect(SHARING_OPTIONS.map((o) => o.label)).toEqual(["Public", "Anyone with the link", "Only me"]);
+  });
+});
+
+describe("chart and described images", () => {
+  it("knows both types, and never treats either as a data structure or a flowchart", () => {
+    expect(normalizeDiagramType("chart")).toBe("chart");
+    expect(normalizeDiagramType("described")).toBe("described");
+    expect(diagramTypeLabel("chart")).toBe("Chart");
+    expect(diagramTypeLabel("described")).toBe("Described image");
+    expect(isDataStructure("chart")).toBe(false);
+    expect(isDataStructure("described")).toBe(false);
+    expect(isFixedShape("chart")).toBe(true);
+    expect(isFixedShape("described")).toBe(true);
+    expect(isFixedShape("flowchart")).toBe(false);
+  });
+
+  it("does not offer them in the diagram editor's menus or let them be switched", () => {
+    expect(DIAGRAM_TYPES.map((t) => t.value)).not.toContain("chart");
+    expect(SWITCHABLE_TYPES.map((t) => t.value)).not.toContain("chart");
+    expect(SWITCHABLE_TYPES.map((t) => t.value)).not.toContain("described");
+    expect(ALL_TYPES.map((t) => t.value)).toEqual(expect.arrayContaining(["chart", "described"]));
+    expect(supportsImageUpload("chart")).toBe(false);
+    expect(supportsTextEditing("described")).toBe(false);
+  });
+
+  it("gives a chart its data, picture, outline and sound, and a described image only its words", () => {
+    expect(viewsForType("chart", false).map((v) => v.value)).toEqual([
+      "summary", "alt", "table", "visual", "navigable", "sound",
+    ]);
+    expect(viewsForType("described", false).map((v) => v.value)).toEqual(["summary", "alt"]);
   });
 });
