@@ -170,8 +170,9 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
 
   // Load by routeId (DB)
   useEffect(() => {
-    if (!routeId) return;
+    setFixedRecord(null);
     setCircuitRecord(null);
+    if (!routeId) return;
 
     (async () => {
       try {
