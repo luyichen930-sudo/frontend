@@ -20,6 +20,9 @@ API contract name the matching backend release.
   nobody sees them until the later steps land.
 
 ### Changed
+- Shared STEM image pages: the flowchart picture no longer leaves focusable nodes or controls inside
+  its screen-reader-hidden region. Named Zoom in, Zoom out and Fit view controls remain in the Tab
+  order outside the picture; the editor preview keeps its existing controls.
 - Code layout only, no change in behaviour or addresses: code for one kind of image now lives in
   `src/features/<kind>/`. `circuits/` (editor, upload panel, views, service, types), `charts/` (pages,
   components, services, sonification, the Olli outline), `diagrams/` (flowchart, tree, binary tree, linked
