@@ -20,6 +20,9 @@ API contract name the matching backend release.
   nobody sees them until the later steps land.
 
 ### Changed
+- Shared STEM image pages: the flowchart picture no longer leaves focusable nodes or controls inside
+  its screen-reader-hidden region. Named Zoom in, Zoom out and Fit view controls remain in the Tab
+  order outside the picture; the editor preview keeps its existing controls.
 - Code layout only, no change in behaviour or addresses: code for one kind of image now lives in
   `src/features/<kind>/`. `circuits/` (editor, upload panel, views, service, types), `charts/` (pages,
   components, services, sonification, the Olli outline), `diagrams/` (flowchart, tree, binary tree, linked
@@ -146,6 +149,13 @@ API contract name the matching backend release.
   with one rule (`tactileViewHasKey`) whether the braille file includes the tactile key.
 - Shared STEM image pages: "Loading STEM image…" is announced by screen readers (`role="status"`), and a
   load error is announced as an alert.
+- Shared STEM image pages: the visual flowchart is hidden from screen readers (the text representations
+  describe it), but its nodes, arrows and zoom buttons were still in the Tab order, so keyboard users landed
+  on stops that screen readers could not name (axe `aria-hidden-focus`). Tab now skips the nodes and arrows.
+  The Zoom in, Zoom out and Fit view buttons sit outside the hidden picture, named and in the Tab order, so
+  sighted keyboard-only users can still zoom; at a zoom limit the button is marked unavailable. Mouse and
+  touch panning and zooming are unchanged, and so is the editor's preview. A unit test checks that nothing
+  inside the hidden picture can take focus.
 - `package-lock.json` was out of sync with `package.json`, so `npm ci` failed.
 - The navigable list (`NavigableList`) and the Grafari results page called React hooks after an early
   return; they would crash if their data arrived after the first render.
