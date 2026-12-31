@@ -7,22 +7,26 @@ import RouteTitle from "./RouteTitle";
 // Public pages
 import Home from "../pages/Home";
 import About from "../pages/About";
-import Charts from "../pages/Charts";
-import ChartPermalinkPage from "../pages/ChartPermalinkPage";
+import Charts from "../features/charts/pages/Charts";
+import ChartPermalinkPage from "../features/charts/pages/ChartPermalinkPage";
 import AltTextGuidancePage from "../pages/Guidance";
+import Resources from "../pages/Resources";
 import AuthPage from "../pages/AuthPage";
 import AuthCallback from "../pages/AuthCallback";
-import LD from "../pages/LD";
+import LD from "../features/described/LD";
 import PublicFlowchart from "../pages/PublicFlowchart";
 import PublicFlowchartJsonPage from "../pages/PublicFlowchartJsonPage";
 import PublicRepoPage from "../pages/PublicRepoPage";
+import PublicDeckPage from "../features/decks/pages/PublicDeckPage";
 
 // Private pages
 import Dashboard from "../pages/Dashboard";
 import AccountPage from "../pages/AccountPage";
 import CreatePage from "../pages/CreatePage";
-import SlideDeckUploadPage from "../pages/SlideDeckUploadPage";
-import SlideDeckResultsPage from "../pages/SlideDeckResultsPage";
+import SlideDeckUploadPage from "../features/decks/slide-decks-demo/SlideDeckUploadPage";
+import SlideDeckResultsPage from "../features/decks/slide-decks-demo/SlideDeckResultsPage";
+import LectureDecksPage from "../features/decks/pages/LectureDecksPage";
+import LectureDeckPage from "../features/decks/pages/LectureDeckPage";
 import DiagramEditorPage from "../pages/DiagramEditorPage";
 import TryPage from "../pages/TryPage";
 import PermalinkContent from "../components/access-reps/PermalinkContent";
@@ -33,7 +37,7 @@ import GrafariPlaygroundPage from "../grafari/pages/GrafariPlaygroundPage";
 import VizResultsPage from "../grafari/pages/VizResultsPage";
 
 // Longdesc viewer
-import LongDescViewer from "../components/longdesc/LongDescViewer";
+import LongDescViewer from "../features/described/LongDescViewer";
 
 
 const RequireAuth = ({ children }: { children: React.ReactNode }) => (
@@ -51,6 +55,7 @@ export default function AppRoutes() {
       <Route path="/charts" element={<Charts />} />
       <Route path="/charts/:slug" element={<ChartPermalinkPage />} />
       <Route path="/guidance" element={<AltTextGuidancePage />} />
+      <Route path="/resources" element={<Resources />} />
       <Route path="/login" element={<AuthPage />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
       <Route path="/browse" element={<PublicRepoPage />} />
@@ -69,6 +74,9 @@ export default function AppRoutes() {
       <Route path="/p/:public_slug" element={<PublicFlowchart />} />
       <Route path="/p/:public_slug/json" element={<PublicFlowchartJsonPage />} />
 
+      {/* A lecture deck's student page (public) */}
+      <Route path="/d/:slug" element={<PublicDeckPage />} />
+
       {/* Private (auth required) */}
       <Route
         path="/decks/new"
@@ -77,6 +85,15 @@ export default function AppRoutes() {
       <Route
         path="/decks/:deckId"
         element={<RequireAuth><SlideDeckResultsPage /></RequireAuth>}
+      />
+      <Route
+        path="/lecture-decks"
+        element={<RequireAuth><LectureDecksPage /></RequireAuth>}
+      />
+      <Route path="/lecture-decks/new" element={<Navigate to="/lecture-decks" replace />} />
+      <Route
+        path="/lecture-decks/:deckId"
+        element={<RequireAuth><LectureDeckPage /></RequireAuth>}
       />
       <Route
         path="/dashboard"

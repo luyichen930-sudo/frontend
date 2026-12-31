@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import FlowchartJsonViewer from "./FlowchartJsonViewer";
+import FlowchartJsonViewer from "../../features/diagrams/views/FlowchartJsonViewer";
 import type { PermalinkResponse } from "../../types/types";
 import { apiFetch } from "../../lib/api";
 

@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import "../pages/styles/DiagramEditorPage.css";
 import type { FlowchartData } from "../types/types";
 import { ReactFlowProvider } from "@xyflow/react";
-import { UnifiedFlowApp } from "../components/ReactFlow";
+import { UnifiedFlowApp } from "../features/diagrams/ReactFlow";
 import { apiFetch } from "../lib/api";
 import { guestFetch } from "../lib/guest";
 import EditorToolbar, { type EditorMode } from "../components/editor/EditorToolbar";
@@ -11,9 +11,9 @@ import AccessibilityPanel from "../components/editor/AccessibilityPanel";
 import ImageTypeSelect from "../components/editor/ImageTypeSelect";
 import ShareToolbar from "../components/access-reps/ShareToolbar";
 import { jsonToMermaid } from "../services/utils";
-import { structuralSignature } from "../lib/structuralSignature";
-import { parseMermaidText, MARKDOWN_EXAMPLES } from "../lib/mermaidText";
-import { FlowchartViewer } from "../components/ReactFlowViewer";
+import { structuralSignature } from "../features/diagrams/structuralSignature";
+import { parseMermaidText, MARKDOWN_EXAMPLES } from "../features/diagrams/mermaidText";
+import { FlowchartViewer } from "../features/diagrams/ReactFlowViewer";
 import AccessibilityEditorModal from "../components/editor/AccessibilityEditorPanel";
 import type {
   LongDescriptionSections,
@@ -26,9 +26,11 @@ import {
 } from "../services/longDescription";
 import { logResearchEvent } from "../lib/logResearchEvent";
 import { normalizeSharing, type Sharing } from "../lib/sharing";
-import { normalizeDiagramType } from "../arboretum/diagramTypes";
-import type { DiagramType } from "../arboretum/diagramTypes";
-import { autoDescribe, checkDiagramType } from "../arboretum/autoDescription";
+import { normalizeDiagramType } from "../imageTypes/diagramTypes";
+import type { DiagramType } from "../imageTypes/diagramTypes";
+import { autoDescribe, checkDiagramType } from "../features/diagrams/autoDescription";
+import CircuitEditor, { type CircuitRecord } from "../features/circuits/CircuitEditor";
+import FixedShapeView, { type FixedShapeRecord } from "../components/editor/FixedShapeView";
 
 const createEmptyFlowchart = (): FlowchartData => ({ nodes: [], edges: [] });
 
@@ -38,7 +40,7 @@ const NONVISUAL_EDITING_SUPPORTED = false;
 
 
 type EditorProps = {
-  /** Try-it mode: no account; one public image saved against this browser's guest token. */
+  /** Try-it mode: no account; one image, reachable by its link but not listed in Browse, saved against this browser's guest token. */
   guest?: boolean;
 };
 
@@ -47,6 +49,12 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
   const { id: routeId } = useParams<{ id: string }>();
 
   const [activeFlowchartId, setActiveFlowchartId] = useState<string | null>(null);
+  // A saved circuit opens in the circuit editor instead; none of this page's editing applies.
+  const [circuitRecord, setCircuitRecord] = useState<CircuitRecord | null>(null);
+  // A saved chart or described image can't be edited here either; it is shown, not loaded.
+  const [fixedRecord, setFixedRecord] = useState<{ record: FixedShapeRecord; type: "chart" | "described" } | null>(
+    null
+  );
 
   const [flowchartData, setFlowchartData] = useState<FlowchartData | null>(null);
   const [originalFlowchart, setOriginalFlowchart] = useState<FlowchartData | null>(null);
@@ -162,6 +170,8 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
 
   // Load by routeId (DB)
   useEffect(() => {
+    setFixedRecord(null);
+    setCircuitRecord(null);
     if (!routeId) return;
 
     (async () => {
@@ -184,6 +194,16 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
           sharing?: string | null;
           image_public?: boolean;
         }>(`/get/${encodeURIComponent(routeId)}`);
+        // Hand a circuit over before any flowchart state is set, so nothing here can autosave it.
+        if (normalizeDiagramType(fc.flowchart_type) === "circuit") {
+          setCircuitRecord(fc);
+          return;
+        }
+        const loadedType = normalizeDiagramType(fc.flowchart_type);
+        if (loadedType === "chart" || loadedType === "described") {
+          setFixedRecord({ record: fc, type: loadedType });
+          return;
+        }
         const incomingSummary = fc.summary ?? "";
         setFlowchartData(fc.json_data);
         setOriginalFlowchart(fc.json_data);
@@ -289,6 +309,7 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
           short_alt?: string | null;
           flowchart_type?: string | null;
           title?: string | null;
+          sharing?: string | null;
           public_slug?: string | null;
           published_at?: string | null;
         } | null>("/guest/image");
@@ -311,7 +332,8 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
           }
           setActiveFlowchartId(fc.flowchart_id);
           setIsPublished(true);
-          setSharing("public");
+          // What the server says: "link" now, "public" for an image saved before guests were kept out of Browse.
+          setSharing(normalizeSharing(fc.sharing ?? "link"));
           setPublicSlug(fc.public_slug ?? null);
           setPublishedAt(fc.published_at ?? null);
         } else {
@@ -323,7 +345,7 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
           skipNextMermaidSyncRef.current = true;
           setMermaidText(example);
           setEditorMode("mermaid");
-          setSharing("public");
+          setSharing("link"); // a try-it image is reachable by its link and is not listed in Browse
         }
         setImgContent(null);
         setSummaryStale(false);
@@ -744,10 +766,11 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
       };
 
       if (guest) {
-        // Try-it: one public image kept against this browser's token.
+        // Try-it: one image kept against this browser's token (link only, not listed in Browse).
         const saved = await guestFetch<{
           flowchart_id: string;
           is_published?: boolean;
+          sharing?: string | null;
           public_slug?: string | null;
           published_at?: string | null;
         }>("/guest/image", {
@@ -763,7 +786,7 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
         id = saved.flowchart_id;
         updated = saved;
         setActiveFlowchartId(saved.flowchart_id);
-        setSharing("public");
+        setSharing(normalizeSharing(saved.sharing ?? "link"));
       } else {
         id = await ensureDraftExists();
         updated = await apiFetch<{
@@ -863,6 +886,9 @@ const DiagramEditorPage = ({ guest = false }: EditorProps) => {
   }, [autoSavePending]);
 
   const handleReUpload = () => navigate("/create");
+
+  if (circuitRecord) return <CircuitEditor key={circuitRecord.flowchart_id} record={circuitRecord} />;
+  if (fixedRecord) return <FixedShapeView record={fixedRecord.record} type={fixedRecord.type} />;
 
   return (
     <div className="diagram-page">

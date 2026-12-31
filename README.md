@@ -72,10 +72,11 @@ Configuration (Site URL and redirect URLs).
 ## Image types and Arboretum
 
 Each STEM image has a type, set from the **Image type** menu in the editor toolbar:
-flowchart (the default), tree, binary tree, linked list, array, or 2D array. The
+flowchart (the default), tree, binary tree, linked list, array, or 2D array. Logic circuits are a
+type too, chosen on /create (see [Logic circuits](#logic-circuits)). The
 type is stored with the STEM image (`flowchart_type`) and decides:
 
-- **Which representations are offered, and in what order** (`src/arboretum/views.ts`).
+- **Which representations are offered, and in what order** (`src/imageTypes/views.ts`).
 - **Which implementation draws each one.** Where our renderers and Arboretum's
   both make a view, the type picks the better one:
 
@@ -87,7 +88,7 @@ type is stored with the STEM image (`flowchart_type`) and decides:
   | Summary, Alt text | same for every type | same for every type |
 
 - **A no-AI description.** *Describe without AI* in the accessibility editor
-  (`src/arboretum/autoDescription.ts`) writes alt text and a long description from
+  (`src/features/diagrams/autoDescription.ts`) writes alt text and a long description from
   the STEM image alone: counts, start and end points, decisions and branches, every
   route, loops, and, for data structures, depth, traversal orders and per-node detail.
   It works for any flowchart and gives the same text every time.
@@ -100,7 +101,7 @@ Tree, list and array support builds on
 [Arboretum](https://github.com/ritesh-kanchi/Arboretum), created by Ritesh Kanchi, Kaija Frierson, Venkatesh Potluri, Ronald Metoyer, Jennifer Mankoff, Miya Natsuhara, and Matt X. Wang (MIT
 License; paper: [dl.acm.org/doi/10.1145/3772318.3791656](https://dl.acm.org/doi/10.1145/3772318.3791656)).
 It is included as a git submodule at `vendor/arboretum`, kept as a reference, and
-`src/arboretum/vendor.ts` is the only file that imports from it (its `lib/` for tree
+`src/features/diagrams/vendor.ts` is the only file that imports from it (its `lib/` for tree
 layout and the intermediate representation, and its braille generation). The
 navigable, table and tactile views for data structures follow its output designs.
 See [LICENSE](LICENSE) for the notice.
@@ -109,7 +110,46 @@ After cloning, fetch it with `git submodule update --init`.
 
 Navigable charts on the Charts page use [Olli](https://github.com/umwelt-data/olli) from the
 MIT Visualization Group (BSD 3-Clause), installed from npm as `olli`.
-`src/olli/OlliView.tsx` is the only file that imports it. See [LICENSE](LICENSE) for the notice.
+`src/features/charts/olli/OlliView.tsx` is the only file that imports it. See [LICENSE](LICENSE) for the notice.
+
+## Logic circuits
+
+**Logic circuit** is an image type that starts from a picture: printed, hand-drawn, or a photo of a
+slide. The backend reads it with an AI model through OpenRouter and stores the circuit as a netlist
+in the STEM image's `json_data.circuit`; every other view is rebuilt from the netlist on the server
+on each save (see the backend's `docs/circuits.md`). The type is offered on /create to someone
+signed in, and only when `GET /circuits/options` says this deployment can read circuits.
+
+- **Views** (`src/features/circuits/views/`): Explore the circuit (a listbox of parts: Up and
+  Down move through them, Left and Right follow the wires, and each part's name says what it connects
+  to), Connections (one
+  table row per part), Truth table or State table (with Boolean expressions, next-state equations
+  and "when is each output 1?"), Timing diagram for clocked circuits, Tactile (the backend's
+  swell-paper schematic and key page), LaTeX (CircuiTikZ code, and its picture where the server has
+  TeX), plus the usual Summary, Alt text and Braille. SVGs are shown through `<img src="data:…">`,
+  never inserted as markup.
+- **Editor** (`src/features/circuits/CircuitEditor.tsx`): check what was read against the
+  picture, change the circuit in words ("G2 is an OR gate") or as a netlist, and edit the alt text
+  and long description. A circuit can't be switched to another type, or another type to a circuit.
+- **Braille**: a circuit's .brf carries the key lines of the backend's tactile graphic.
+
+## Lecture decks
+
+A TA turns the circuits in a lecture's slides into accessible STEM images and shares one page with
+students (`/lecture-decks`, `src/features/decks/pages/LectureDeckPage.tsx`):
+
+1. **Add the slides**: a PDF, or a Google Slides, Google Drive, Dropbox or PDF link.
+2. **Find the circuits**: the AI model boxes each circuit, three slides at a time.
+3. **Check the boxes**: draw, move and resize boxes with a mouse (or a finger, after turning on
+   Draw with touch, so the page still scrolls otherwise), the arrow keys (Shift to resize) or number
+   fields (`src/features/decks/components/DeckBoxEditor.tsx`).
+4. **Review and confirm**: read each box, correct the text or the netlist, and confirm; each
+   confirmed circuit becomes its own circuit STEM image.
+5. **Share**: the student page is `/d/<slug>` and needs no account. When the slides change, a linked
+   deck can be checked and re-pulled, and boxes follow their slides.
+
+These are separate from the `/decks` slide-deck pages already in `main` (flowcharts, backend PR #5),
+and use their own names so both can exist.
 
 ## Braille
 
@@ -125,6 +165,19 @@ outputs in `src/braille/fixtures/liblouis-ueb-g1.json` come from it. To add a ca
 compares against it live.
 
 The output has not yet been reviewed by a certified braille transcriber.
+
+## Math
+
+Long descriptions can contain math in LaTeX between dollar signs: `$x^2$` inline, `$$…$$` on its
+own line (Pandoc's rules, so "$5 and $10" is not math). On the Summary view,
+[MathJax](https://www.mathjax.org/) 4 draws each formula with spoken text, keyboard exploration and
+Nemeth braille for braille displays. In the braille file, `src/math/engine.ts` writes math in
+Nemeth Code using the [Speech Rule Engine](https://github.com/Speech-Rule-Engine/speech-rule-engine)
+that MathJax itself uses.
+
+MathJax is served by the site itself: in development the `mathjaxAssets` plugin in
+`vite.config.ts` serves it from `node_modules`, and `npm run build` copies it to `dist/mathjax/`.
+The speech engine version is pinned to the one MathJax depends on.
 
 ## Accessibility
 

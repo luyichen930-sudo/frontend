@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import FlowchartJsonViewer from "../components/access-reps/FlowchartJsonViewer";
+import FlowchartJsonViewer from "../features/diagrams/views/FlowchartJsonViewer";
 
 type PublicFlowchartResponse = {
   public_slug: string;

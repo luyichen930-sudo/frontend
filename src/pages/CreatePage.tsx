@@ -9,8 +9,9 @@ import {
   DIAGRAM_TYPES,
   normalizeDiagramType,
   supportsImageUpload,
-} from "../arboretum/diagramTypes";
-import type { DiagramType } from "../arboretum/diagramTypes";
+  supportsTextEditing,
+} from "../imageTypes/diagramTypes";
+import type { DiagramType } from "../imageTypes/diagramTypes";
 import {
   DEFAULT_SHARING,
   IMAGE_SHARING_HELP,
@@ -18,9 +19,12 @@ import {
   type Sharing,
 } from "../lib/sharing";
 import { clearLatestDiagramCache } from "../lib/editorCache";
-import { MARKDOWN_EXAMPLES } from "../lib/mermaidText";
-import { CHART_FILE_ACCEPT, chartFileKind } from "../components/charts/chartFileKind";
-import { extractionPolicy, type ExtractionOptions } from "../components/charts/chartExtractionPolicy";
+import { MARKDOWN_EXAMPLES } from "../features/diagrams/mermaidText";
+import { CHART_FILE_ACCEPT, chartFileKind } from "../features/charts/components/chartFileKind";
+import { extractionPolicy, type ExtractionOptions } from "../features/charts/components/chartExtractionPolicy";
+import CircuitUploadPanel from "../features/circuits/CircuitUploadPanel";
+import { getCircuitOptions } from "../features/circuits/circuits";
+import type { CircuitOptions } from "../features/circuits/circuit";
 import "./styles/CreatePage.css";
 
 type JobResult = {
@@ -82,6 +86,21 @@ export default function CreatePage() {
   }, [showChartUpload, readers]);
   const [sharing, setSharing] = useState<Sharing>(DEFAULT_SHARING);
 
+  // Logic circuits are read from a picture by an AI model, so they are offered only to someone
+  // signed in, and only when this deployment says it can read them.
+  const [circuitOptions, setCircuitOptions] = useState<CircuitOptions | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    getCircuitOptions()
+      .then((o) => !cancelled && setCircuitOptions(o.available ? o : null))
+      .catch(() => !cancelled && setCircuitOptions(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+  const offerCircuits = !!user && !!circuitOptions;
+
   const [showUpload, setShowUpload] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [imagePublic, setImagePublic] = useState(false);
@@ -95,7 +114,9 @@ export default function CreatePage() {
   const [jobId, setJobId] = useState<number | null>(null);
 
   const hasName = name.trim().length > 0;
+  const isCircuit = type === "circuit";
   const canUpload = supportsImageUpload(type);
+  const canWrite = supportsTextEditing(type);
   const whyId = `${id}-why`;
 
   function openMarkdown() {
@@ -275,8 +296,8 @@ export default function CreatePage() {
       <div className="create-shell">
         <h1 className="create-title">Create a STEM image</h1>
         <p>
-          <Link to="/decks/new">Upload a slide deck (PDF)</Link> to extract multiple
-          diagrams at once.
+          <Link to="/lecture-decks">Add a lecture&apos;s slides</Link> to find the circuits on
+          them, check each one, and share one page with your students.
         </p>
         <p className="create-subtitle">
           {isChart
@@ -328,7 +349,7 @@ export default function CreatePage() {
               }}
               aria-describedby={`${id}-type-hint`}
             >
-              {DIAGRAM_TYPES.map((t) => (
+              {DIAGRAM_TYPES.filter((t) => t.value !== "circuit" || offerCircuits || isCircuit).map((t) => (
                 <option key={t.value} value={t.value}>
                   {t.label}
                 </option>
@@ -391,15 +412,17 @@ export default function CreatePage() {
             >
               Upload image
             </button>
-            <button
-              type="button"
-              className="btn"
-              disabled={!hasName || busy}
-              aria-describedby={hasName ? undefined : whyId}
-              onClick={openMarkdown}
-            >
-              Markdown editor
-            </button>
+            {canWrite && (
+              <button
+                type="button"
+                className="btn"
+                disabled={!hasName || busy}
+                aria-describedby={hasName ? undefined : whyId}
+                onClick={openMarkdown}
+              >
+                Markdown editor
+              </button>
+            )}
             {type === "flowchart" && (
               <button
                 type="button"
@@ -450,12 +473,9 @@ export default function CreatePage() {
 
               <p className="create-hint" id={`${id}-chart-file-help`}>
                 <strong>What happens next.</strong> A CSV file (data in rows and columns, with column
-                names in the first row) opens in the chart tool as a table. A picture of a chart (PNG,
-                JPEG or WebP) opens there too and is read into a table. The built-in reader keeps the
-                picture on our servers. If you are signed in you may be asked whether an AI model
-                (Google&rsquo;s Gemini, through OpenRouter) may read it instead, which sends the picture
-                to those services. That only happens if you choose it, with a button below, after you
-                pick a picture.
+                names in the first row) opens in the chart tool as a table. A picture of a chart opens
+                there too and is read into a table. If you are signed in you may be asked whether an AI
+                model may read the picture. That only happens if you choose it.
               </p>
 
               {chartFileError && (
@@ -474,9 +494,9 @@ export default function CreatePage() {
                     <>
                       <strong>How should this picture be read?</strong>{" "}
                       {readerPolicy.useLocal
-                        ? "“Extract” uses the built-in reader, which keeps the picture on our servers. “Extract with AI support” tries the built-in reader first and sends the picture to Google’s Gemini, through OpenRouter, only when the built-in reader is not sure. "
-                        : "“Extract with AI support” sends the picture to Google’s Gemini, through OpenRouter. "}
-                      Those services may log or keep it, so it may not be private. Do not use it for a picture
+                        ? "“Extract” uses the built-in reader, which keeps the picture on our servers. “Extract with AI support” tries the built-in reader first and sends the picture to an AI model, through OpenRouter, only when the built-in reader is not sure. "
+                        : "“Extract with AI support” sends the picture to an AI model, through OpenRouter. "}
+                      We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Even so, do not use it for a picture
                       with personal or confidential information. You can enter the data as a CSV file instead.
                     </>
                   ) : (
@@ -530,7 +550,11 @@ export default function CreatePage() {
             </section>
           )}
 
-          {!isChart && showUpload && canUpload && (
+          {!isChart && showUpload && isCircuit && hasName && circuitOptions && (
+            <CircuitUploadPanel name={name} sharing={sharing} options={circuitOptions} />
+          )}
+
+          {!isChart && showUpload && canUpload && !isCircuit && (
             <section className="create-panel" aria-label="Upload an image">
               <div className="create-field">
                 <label className="create-label" htmlFor={`${id}-file`}>
@@ -586,10 +610,10 @@ export default function CreatePage() {
 
               <p className="create-hint" id={`${id}-dataflow`}>
                 <strong>Where your image goes.</strong> To turn it into a diagram we send it to Google
-                Cloud Vision, to read the text, and to an AI model (Google&rsquo;s Gemini, through
-                OpenRouter), to work out the arrows. Those services may log or keep it, so it may not
-                be private. Do not upload an image with personal or confidential information. To avoid
-                this, write the diagram as text with the Markdown editor.
+                Cloud Vision, to read the text, and to an AI model (through
+                OpenRouter), to work out the arrows. We set OpenRouter to use only providers that agree not to keep your data (zero data retention). Google Cloud Vision is
+                separate and is not covered by that setting. Do not upload an image with personal or
+                confidential information. To avoid this, write the diagram as text with the Markdown editor.
               </p>
 
               <div className="create-actions">
